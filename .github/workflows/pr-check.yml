@@ -1,0 +1,68 @@
+name: PR check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Stale-fork guard
+        run: |
+          git fetch -q origin ${{ github.event.pull_request.base.sha }}
+          removed=$(git diff --name-status --diff-filter=D ${{ github.event.pull_request.base.sha }}...HEAD -- packs \
+            | grep -c '\.json$' || true)
+          added=$(git diff --name-status --diff-filter=A ${{ github.event.pull_request.base.sha }}...HEAD -- packs \
+            | grep -c '\.json$' || true)
+          echo "pack files: +$added -$removed"
+          if [ "$removed" -gt 2 ] && [ "$removed" -gt "$added" ]; then
+            echo "::error::This PR deletes $removed existing files under packs/ — your fork appears stale. Sync with upstream main and re-push."
+            exit 1
+          fi
+
+      - name: Verify packs/ layout (no nested directories, symlinks, or non-JSON files)
+        run: |
+          if [ -L packs ]; then
+            echo "::error::packs must be a real directory, not a symlink"
+            exit 1
+          fi
+          stray=$(find packs -mindepth 1 \( -type l -o -mindepth 2 -o ! -name '*.json' \) -print)
+          if [ -n "$stray" ]; then
+            echo "$stray" | sed 's/^/  /'
+            echo "::error::Only top-level .json files are allowed directly under packs/."
+            exit 1
+          fi
+
+      - name: Forbid manual edits to index.json
+        run: |
+          head_sha=${{ github.event.pull_request.head.sha }}
+          git rev-parse -q --verify "$head_sha^{commit}" >/dev/null 2>&1 \
+            || git fetch -q origin "refs/pull/${{ github.event.pull_request.number }}/head" \
+            || { echo "::error::Could not resolve PR head commit ($head_sha)"; exit 1; }
+          if ! git diff --quiet ${{ github.event.pull_request.base.sha }}...$head_sha -- index.json; then
+            echo "::error file=index.json::Do not edit index.json manually in a PR; CI rebuilds it on schedule."
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run static pack validation (offline, no token)
+        run: python3 -B scripts/validate_packs.py

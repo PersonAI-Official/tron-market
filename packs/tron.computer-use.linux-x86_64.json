@@ -1,0 +1,19 @@
+{
+  "packId": "tron.computer-use.linux-x86_64",
+  "name": "Computer Use · Linux (x86_64)",
+  "description": "Desktop GUI automation capability pack powered by Cua.",
+  "repo": "PersonAI-Official/eliteforge-capability-computer-use",
+  "source": "official",
+  "category": "automation",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
+  "platformScope": "platform_specific",
+  "platforms": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "platformKey": "x86_64-linux"
+    }
+  ],
+  "assetNamePrefix": "tron.computer-use.linux-x86_64-"
+}

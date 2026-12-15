@@ -1,0 +1,136 @@
+name: PR Auto-Merge
+
+# Safely squash-merges a PR ONLY when ALL of the following hold on the exact head SHA:
+# 1. At least one maintainer (OWNER/MEMBER/COLLABORATOR) submitted an APPROVED review on that exact head SHA, with zero outstanding CHANGES_REQUESTED.
+# 2. Every changed file in the PR is strictly a newly ADDED top-level `packs/*.json` file (1..=10 files; zero modified/deleted/renamed files and zero edits outside `packs/`).
+# 3. Both `validate` (`PR check`) and `Submission gate` (`pr-gate.yml`) completed with `success` on that exact head SHA, and `Repository config guard` is not failing.
+
+on:
+  pull_request_review:
+    types: [submitted]
+  workflow_run:
+    workflows: ["Submission gate"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: pr-automerge-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  automerge:
+    runs-on: ubuntu-24.04
+    if: >-
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'approved') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const MAINTAINER_ASSOCS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
+
+            let pullNumber = context.payload.pull_request?.number
+            if (!pullNumber && context.payload.workflow_run) {
+              const run = context.payload.workflow_run
+              const head = `${run.head_repository.owner.login}:${run.head_branch}`
+              const { data } = await github.rest.pulls.list({
+                owner, repo, state: 'open', head, per_page: 10,
+              })
+              const matched = data.find((p) => p.head.sha === run.head_sha)
+              pullNumber = matched?.number
+            }
+            if (!pullNumber) {
+              core.info('No matching open PR found; skipping auto-merge.')
+              return
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner, repo, pull_number: pullNumber,
+            })
+            if (pr.state !== 'open' || pr.draft) {
+              core.info(`PR #${pullNumber} is not open/ready (state=${pr.state}, draft=${pr.draft}).`)
+              return
+            }
+            const headSha = pr.head.sha
+
+            // 1. Verify maintainer approval bound to the exact head SHA.
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner, repo, pull_number: pullNumber, per_page: 100,
+            })
+            const latestByMaintainer = new Map()
+            for (const review of reviews) {
+              if (!review.user?.login || !MAINTAINER_ASSOCS.has(review.author_association)) continue
+              const state = (review.state || '').toUpperCase()
+              if (state === 'APPROVED' || state === 'CHANGES_REQUESTED' || state === 'DISMISSED') {
+                latestByMaintainer.set(review.user.login, review)
+              }
+            }
+            const hasChangesRequested = [...latestByMaintainer.values()].some(
+              (r) => (r.state || '').toUpperCase() === 'CHANGES_REQUESTED'
+            )
+            if (hasChangesRequested) {
+              core.info(`PR #${pullNumber} has outstanding CHANGES_REQUESTED from a maintainer.`)
+              return
+            }
+            const approvedOnHead = [...latestByMaintainer.values()].some(
+              (r) => (r.state || '').toUpperCase() === 'APPROVED' && r.commit_id === headSha
+            )
+            if (!approvedOnHead) {
+              core.info(`PR #${pullNumber} lacks a maintainer APPROVED review on head ${headSha}.`)
+              return
+            }
+
+            // 2. Enforce strict file allowlist: ONLY newly added top-level packs/*.json (1..=10).
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: pullNumber, per_page: 100,
+            })
+            if (files.length === 0 || files.length > 10) {
+              core.info(`PR #${pullNumber} file count (${files.length}) outside auto-merge range 1..=10.`)
+              return
+            }
+            const allPureAddedPacks = files.every(
+              (f) => f.status === 'added' && /^packs\/[^/]+\.json$/.test(f.filename)
+            )
+            if (!allPureAddedPacks) {
+              core.info(`PR #${pullNumber} touches non-added or non-packs/*.json files; manual merge required.`)
+              return
+            }
+
+            // 3. Enforce required check runs on the exact head SHA.
+            const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+              owner, repo, ref: headSha, per_page: 100,
+            })
+            const byName = new Map()
+            for (const cr of checkRuns) {
+              const prev = byName.get(cr.name)
+              if (!prev || cr.id > prev.id) byName.set(cr.name, cr)
+            }
+            for (const required of ['validate', 'Submission gate']) {
+              const cr = byName.get(required)
+              if (!cr || cr.status !== 'completed' || cr.conclusion !== 'success') {
+                core.info(`PR #${pullNumber} required check '${required}' not green yet (status=${cr?.status}, conclusion=${cr?.conclusion}).`)
+                return
+              }
+            }
+            const guardRun = byName.get('Repository config guard')
+            if (guardRun && guardRun.conclusion === 'failure') {
+              core.info(`PR #${pullNumber} blocked by Repository config guard.`)
+              return
+            }
+
+            // 4. Perform atomic squash merge pinned to headSha.
+            await github.rest.pulls.merge({
+              owner,
+              repo,
+              pull_number: pullNumber,
+              merge_method: 'squash',
+              sha: headSha,
+              commit_title: `${pr.title} (#${pullNumber})`,
+            })
+            core.info(`Auto-merged PR #${pullNumber} at ${headSha}.`)

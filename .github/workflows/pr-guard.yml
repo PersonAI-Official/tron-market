@@ -1,0 +1,130 @@
+name: PR guard
+
+# Runs on schedule from the default branch so no PR can bypass checks by
+# editing or deleting `.github/workflows/pr-check.yml`. Reads metadata only;
+# never checks out or executes PR code.
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  pull-requests: read
+
+concurrency:
+  group: pr-guard
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    if: github.repository_owner == 'PersonAI-Official' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          MIN_AGE_MINUTES: "90"
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const MIN_AGE_MS = Number(process.env.MIN_AGE_MINUTES) * 60000
+            const NAME = 'Repository config guard'
+
+            const query = `
+              query($owner:String!, $repo:String!, $cursor:String) {
+                repository(owner:$owner, name:$repo) {
+                  pullRequests(states:OPEN, first:50, after:$cursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      number isDraft createdAt
+                      files(first:100) { totalCount nodes { path } }
+                      commits(last:1) { nodes { commit {
+                        oid
+                        checkSuites(first:20) { nodes { checkRuns(first:50) { nodes { name status conclusion completedAt } } } }
+                      } } }
+                    }
+                  }
+                }
+              }`
+
+            const prs = []
+            let cursor = null
+            do {
+              const res = await github.graphql(query, { owner, repo, cursor })
+              const page = res.repository.pullRequests
+              prs.push(...page.nodes)
+              cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
+            } while (cursor)
+
+            const post = (head_sha, conclusion, title, summary) =>
+              github.rest.checks.create({
+                owner, repo, name: NAME, head_sha, status: 'completed', conclusion,
+                output: { title, summary: summary.slice(0, 65000) },
+              })
+
+            for (const pr of prs) {
+              if (pr.isDraft) continue
+              const commit = pr.commits.nodes[0]?.commit
+              if (!commit) continue
+              const sha = commit.oid
+
+              const latestRuns = new Map()
+              for (const s of commit.checkSuites.nodes) {
+                for (const r of s.checkRuns.nodes) {
+                  const prev = latestRuns.get(r.name)
+                  const ts = Date.parse(r.completedAt || '') || 0
+                  if (!prev || ts >= prev.ts) {
+                    latestRuns.set(r.name, {
+                      ts,
+                      conclusion: (r.conclusion ?? '').toLowerCase(),
+                    })
+                  }
+                }
+              }
+              const runs = new Map([...latestRuns.entries()].map(([k, v]) => [k, v.conclusion]))
+              const mine = runs.get(NAME) ?? null
+
+              let paths = pr.files.nodes.map((f) => f.path)
+              if (pr.files.totalCount > paths.length) {
+                const all = await github.paginate(github.rest.pulls.listFiles, {
+                  owner, repo, pull_number: pr.number, per_page: 100,
+                })
+                paths = all.map((f) => f.filename)
+              }
+
+              const restricted = paths.filter((p) =>
+                p.startsWith('.github/') ||
+                p.startsWith('scripts/') ||
+                p === 'index.json' ||
+                p === 'categories.json'
+              )
+              if (restricted.length) {
+                if (mine === 'failure') continue
+                await post(sha, 'failure', `${restricted.length} protected file(s) changed`,
+                  [
+                    'This PR modifies protected repository files:',
+                    '',
+                    ...restricted.map((p) => `- \`${p}\``),
+                    '',
+                    'Community submissions should only add `packs/<packId>.json`.',
+                  ].join('\n'))
+                continue
+              }
+
+              const hasRequired = runs.has('validate') && runs.has('Submission gate')
+              if (hasRequired) {
+                if (mine === 'failure') {
+                  await post(sha, 'success', 'Repository config and required checks verified',
+                    'Protected files are untouched and required check runs are present.')
+                }
+                continue
+              }
+
+              if (Date.now() - Date.parse(pr.createdAt) < MIN_AGE_MS) continue
+              if (mine === 'failure') continue
+
+              await post(sha, 'failure', 'Required checks did not run',
+                'Neither `validate` (`PR check`) nor `Submission gate` completed on this commit. Push a new commit or ask a maintainer to approve the workflow run.')
+            }
