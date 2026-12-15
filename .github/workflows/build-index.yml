@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-registry-index
@@ -22,6 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          ssh-key: ${{ secrets.INDEX_DEPLOY_KEY }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,10 +37,16 @@ jobs:
           python3 scripts/build_index.py
 
       - name: Commit and push updated index.json
+        env:
+          HAS_DEPLOY_KEY: ${{ secrets.INDEX_DEPLOY_KEY != '' }}
         run: |
           if git diff --quiet -- index.json; then
             echo "No changes in index.json."
             exit 0
+          fi
+          if [ "$HAS_DEPLOY_KEY" != "true" ]; then
+            echo "::error::Secret INDEX_DEPLOY_KEY is not configured; cannot push index.json past the main ruleset."
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
