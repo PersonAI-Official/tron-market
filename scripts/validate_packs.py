@@ -75,11 +75,16 @@ def main() -> int:
                 "tooMany": None,
                 "failures": [{"packId": "<static>", "repo": "", "problems": [str(err)]}],
                 "verified": [],
+                "nativePacks": [],
             },
         )
         return 1
 
-    print(f"Static validation passed for {len(packs)} pack definition(s).")
+    tier_summary = ", ".join(
+        f"{runtime}={sum(1 for p in packs if p['runtime'] == runtime)}"
+        for runtime in ("declarative", "wasm", "native")
+    )
+    print(f"Static validation passed for {len(packs)} pack definition(s) ({tier_summary}).")
 
     packs_to_verify: list[dict[str, Any]] = []
     if args.only_list is not None:
@@ -98,6 +103,7 @@ def main() -> int:
                     "tooMany": {"count": len(target_names), "limit": args.max_entries},
                     "failures": [],
                     "verified": [],
+                    "nativePacks": [],
                 },
             )
             print(
@@ -117,6 +123,7 @@ def main() -> int:
                     "tooMany": None,
                     "failures": [{"packId": "<missing>", "repo": "", "problems": [msg]}],
                     "verified": [],
+                    "nativePacks": [],
                 },
             )
             print(f"ERROR: {msg}", file=sys.stderr)
@@ -134,6 +141,7 @@ def main() -> int:
                 "tooMany": None,
                 "failures": [],
                 "verified": [],
+                "nativePacks": [],
             },
         )
         return 0
@@ -167,6 +175,8 @@ def main() -> int:
                         "repo": repo,
                         "releaseCount": len(releases),
                         "latestVersion": releases[0]["version"],
+                        "platform": pack["platform"],
+                        "runtime": pack["runtime"],
                     }
                 )
                 print(f"  OK: verified {len(releases)} release(s) for {pack_id}")
@@ -186,6 +196,9 @@ def main() -> int:
             "tooMany": None,
             "failures": failures,
             "verified": verified,
+            "nativePacks": [
+                p["packId"] for p in packs_to_verify if p["runtime"] == "native"
+            ],
         },
     )
     return 0 if ok else 1

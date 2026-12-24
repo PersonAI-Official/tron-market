@@ -7,6 +7,8 @@
   "category": "automation",
   "author": "PersonAI-Official",
   "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
+  "platform": "macos-aarch64",
+  "runtime": "native",
   "platformScope": "platform_specific",
   "platforms": [
     {

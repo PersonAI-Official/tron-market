@@ -25,11 +25,62 @@ OFFICIAL_ORGS = {"personai-official"}
 VALID_SOURCES = {"official", "third_party"}
 VALID_PLATFORM_SCOPES = {"universal", "platform_specific"}
 VALID_OS = {"macos", "windows", "linux", "wsl"}
+VALID_RUNTIMES = {"declarative", "wasm", "native"}
+PLATFORM_ANY = "any"
+ARCH_RE = re.compile(r"^[a-z0-9_]+$")
+NATIVE_BINARY_SUFFIXES = (".exe", ".dylib", ".so", ".dll")
+MACH_O_MAGICS = {
+    b"\xfe\xed\xfa\xce",
+    b"\xce\xfa\xed\xfe",
+    b"\xfe\xed\xfa\xcf",
+    b"\xcf\xfa\xed\xfe",
+    b"\xca\xfe\xba\xbe",
+    b"\xbe\xba\xfe\xca",
+    b"\xca\xfe\xba\xbf",
+}
 USER_AGENT = "Tron-Market-Registry/1.0"
 
 
 class MarketError(Exception):
     """Validation or upstream GitHub inspection failure."""
+
+
+def detect_native_binary(head: bytes) -> str | None:
+    """Return the native executable format named by a file header, if any."""
+    if head[:4] == b"\x7fELF":
+        return "ELF"
+    if head[:4] in MACH_O_MAGICS:
+        return "Mach-O"
+    if len(head) >= 0x40 and head[:2] == b"MZ":
+        pe_offset = int.from_bytes(head[0x3C:0x40], "little")
+        if pe_offset + 4 <= len(head) and head[pe_offset : pe_offset + 4] == b"PE\0\0":
+            return "PE"
+    return None
+
+
+def derive_platform_metadata(platform: str) -> tuple[str, list[dict[str, str]]]:
+    """Derive the compatibility projection (`platformScope`, `platforms`) from a
+    first-class `platform` value (`any` or `<os>-<arch>`)."""
+    if platform == PLATFORM_ANY:
+        return "universal", []
+    os_name, sep, arch = platform.partition("-")
+    if not sep or os_name not in VALID_OS or not ARCH_RE.match(arch):
+        raise MarketError(
+            f"`platform` must be `any` or `<os>-<arch>` (for example `macos-aarch64`), got `{platform}`"
+        )
+    # WSL runs Linux binaries, so its compatibility platformKey is `{arch}-linux`.
+    runtime_os = "linux" if os_name == "wsl" else os_name
+    return "platform_specific", [
+        {"os": os_name, "arch": arch, "platformKey": f"{arch}-{runtime_os}"}
+    ]
+
+
+def is_safe_relative_path(path: Any) -> bool:
+    if not isinstance(path, str) or not path or path.startswith("/") or "\\" in path:
+        return False
+    if ":" in path or "\x00" in path:
+        return False
+    return all(part not in ("", ".", "..") for part in path.split("/"))
 
 
 class GitHubClient:
@@ -131,10 +182,16 @@ class GitHubClient:
             raise MarketError(f"Asset {url} is not a valid ZIP archive")
         sha256 = hashlib.sha256(data).hexdigest()
         file_size = len(data)
+        file_names: list[str] = []
+        native_files: list[str] = []
+        wasm_headers: dict[str, str] = {}
         try:
             with zipfile.ZipFile(io.BytesIO(data)) as zf:
                 if "manifest.json" not in zf.namelist():
                     raise MarketError(f"ZIP {url} is missing root manifest.json")
+                file_names = sorted(
+                    entry.filename for entry in zf.infolist() if not entry.is_dir()
+                )
                 with zf.open("manifest.json") as mf:
                     manifest_bytes = mf.read(MAX_MANIFEST_BYTES + 1)
                     if len(manifest_bytes) > MAX_MANIFEST_BYTES:
@@ -146,6 +203,23 @@ class GitHubClient:
                         sig = json.loads(sf.read(64 * 1024).decode("utf-8"))
                         if isinstance(sig, dict) and isinstance(sig.get("key_id"), str):
                             signing_key_id = sig["key_id"]
+                # Tier gate: `platform: "any"` archives must never smuggle a native
+                # executable, regardless of its path or file extension. Scan every
+                # entry's leading bytes for Mach-O / ELF / PE magic in addition to
+                # the conventional native-library/environment suffixes.
+                for name in file_names:
+                    if name == "manifest.json":
+                        continue
+                    lower_name = name.lower()
+                    if lower_name.endswith(NATIVE_BINARY_SUFFIXES):
+                        native_files.append(name)
+                        continue
+                    with zf.open(name) as entry:
+                        head = entry.read(4096)
+                    if lower_name.endswith(".wasm"):
+                        wasm_headers[name] = head[:4].hex()
+                    if detect_native_binary(head):
+                        native_files.append(name)
         except zipfile.BadZipFile as err:
             raise MarketError(f"Corrupt ZIP archive {url}: {err}") from err
         info = {
@@ -153,6 +227,9 @@ class GitHubClient:
             "fileSize": file_size,
             "manifest": manifest,
             "signingKeyId": signing_key_id,
+            "fileNames": file_names,
+            "nativeFiles": sorted(set(native_files)),
+            "wasmHeaders": wasm_headers,
         }
         self._zip_cache[url] = info
         return info
@@ -223,19 +300,40 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
                 f"{path}: `readmeUrl` must start with `https://raw.githubusercontent.com/{repo}/`"
             )
 
-    platform_scope = raw.get("platformScope")
+    # Tier model: `platform` and `runtime` are the first-class, authoritative
+    # fields. `platformScope` and `platforms` are the compatibility projection
+    # consumed by existing clients; they are derived here (or, when supplied,
+    # must exactly match the derived values).
+    platform = raw.get("platform")
+    if not isinstance(platform, str) or not platform.strip():
+        raise MarketError(
+            f"{path}: `platform` is required: `any` or `<os>-<arch>` (for example `macos-aarch64`)"
+        )
+    platform = platform.strip()
+    runtime = raw.get("runtime")
+    if runtime not in VALID_RUNTIMES:
+        raise MarketError(f"{path}: `runtime` must be `declarative`, `wasm` or `native`")
+    try:
+        derived_scope, derived_platforms = derive_platform_metadata(platform)
+    except MarketError as err:
+        raise MarketError(f"{path}: {err}") from err
+    if runtime == "native" and platform == PLATFORM_ANY:
+        raise MarketError(f"{path}: `runtime: \"native\"` requires a platform-specific `<os>-<arch>`")
+    if runtime != "native" and platform != PLATFORM_ANY:
+        raise MarketError(f"{path}: `runtime: \"{runtime}\"` requires `platform: \"any\"`")
+
+    platform_scope = raw.get("platformScope", derived_scope)
     if platform_scope not in VALID_PLATFORM_SCOPES:
         raise MarketError(f"{path}: `platformScope` must be `universal` or `platform_specific`")
+    if platform_scope != derived_scope:
+        raise MarketError(
+            f"{path}: `platformScope` is derived from `platform: \"{platform}\"` as "
+            f"`{derived_scope}`, got `{platform_scope}`"
+        )
 
-    platforms = raw.get("platforms")
+    platforms = raw.get("platforms", derived_platforms)
     if not isinstance(platforms, list):
         raise MarketError(f"{path}: `platforms` must be an array")
-
-    if platform_scope == "universal" and len(platforms) > 0:
-        raise MarketError(f"{path}: `universal` packs must declare `platforms: []`")
-    if platform_scope == "platform_specific" and len(platforms) == 0:
-        raise MarketError(f"{path}: `platform_specific` packs must declare at least one platform")
-
     normalized_platforms: list[dict[str, str]] = []
     for target in platforms:
         if not isinstance(target, dict):
@@ -256,6 +354,11 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
                 "platformKey": platform_key.strip(),
             }
         )
+    if normalized_platforms != derived_platforms:
+        raise MarketError(
+            f"{path}: `platforms` does not match the projection derived from "
+            f"`platform: \"{platform}\"`"
+        )
 
     asset_prefix = raw.get("assetNamePrefix")
     if asset_prefix is not None and (not isinstance(asset_prefix, str) or not asset_prefix.strip()):
@@ -270,6 +373,8 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
         "category": category.strip() if isinstance(category, str) else None,
         "author": author.strip() or repo.split("/", 1)[0],
         "readmeUrl": readme_url.strip() if isinstance(readme_url, str) else None,
+        "platform": platform,
+        "runtime": runtime,
         "platformScope": platform_scope,
         "platforms": normalized_platforms,
         "assetNamePrefix": asset_prefix.strip() if isinstance(asset_prefix, str) else None,
@@ -299,7 +404,11 @@ def is_repo_release_download_url(url: str, repo: str) -> bool:
     )
 
 
-def validate_manifest_against_pack(pack: dict[str, Any], manifest: Any) -> None:
+def validate_manifest_against_pack(
+    pack: dict[str, Any],
+    manifest: Any,
+    archive: dict[str, Any] | None = None,
+) -> None:
     if not isinstance(manifest, dict):
         raise MarketError("manifest.json must be a JSON object")
     if manifest.get("manifest_version") != 1:
@@ -311,19 +420,84 @@ def validate_manifest_against_pack(pack: dict[str, Any], manifest: Any) -> None:
     version = manifest.get("version")
     if not isinstance(version, str) or not version.strip():
         raise MarketError("manifest.version must be a non-empty string")
+    # `platform`/`runtime` stay optional inside manifest_version 1 for backwards
+    # compatibility, but whenever present they must agree with the registry tier.
+    declared_platform = manifest.get("platform")
+    if declared_platform is not None and declared_platform != pack["platform"]:
+        raise MarketError(
+            f"manifest.platform `{declared_platform}` does not match pack platform `{pack['platform']}`"
+        )
+    declared_runtime = manifest.get("runtime")
+    if declared_runtime is not None and declared_runtime != pack["runtime"]:
+        raise MarketError(
+            f"manifest.runtime `{declared_runtime}` does not match pack runtime `{pack['runtime']}`"
+        )
     backend = manifest.get("backend")
-    if pack["platformScope"] == "universal":
+    runtime = pack["runtime"]
+    file_names = set(archive.get("fileNames") or []) if archive is not None else None
+
+    if runtime in ("declarative", "wasm") and archive is not None:
+        native_files = archive.get("nativeFiles") or []
+        if native_files:
+            raise MarketError(
+                f"`platform: \"any\"` / `runtime: \"{runtime}\"` archive must not contain "
+                f"native executables: {', '.join(sorted(native_files))}"
+            )
+
+    if runtime == "declarative":
+        if pack["platform"] != PLATFORM_ANY:
+            raise MarketError("Declarative packs must declare `platform: \"any\"`")
         if backend is not None:
-            raise MarketError("Universal pack manifest must not declare `backend`")
-    else:
+            raise MarketError(
+                "Declarative (`runtime: \"declarative\"`) pack manifest must not declare `backend`"
+            )
+    elif runtime == "wasm":
+        if pack["platform"] != PLATFORM_ANY:
+            raise MarketError("WASM packs must declare `platform: \"any\"`")
+        if not isinstance(backend, dict) or backend.get("kind") != "wasm":
+            raise MarketError(
+                "WASM pack manifest must declare `backend` with `kind: \"wasm\"`"
+            )
+        module = backend.get("module")
+        if (
+            not isinstance(module, str)
+            or not module.lower().endswith(".wasm")
+            or not is_safe_relative_path(module)
+        ):
+            raise MarketError("manifest.backend.module must be a safe relative `.wasm` path")
+        if archive is not None:
+            if module not in file_names:
+                raise MarketError(f"WASM module `{module}` is missing from the ZIP archive")
+            header = (archive.get("wasmHeaders") or {}).get(module)
+            if header != "0061736d":
+                raise MarketError(
+                    f"ZIP entry `{module}` is not a WebAssembly module (expected \\x00asm header)"
+                )
+    elif runtime == "native":
+        if pack["platform"] == PLATFORM_ANY:
+            raise MarketError("Native packs must declare a platform-specific `<os>-<arch>`")
         if not isinstance(backend, dict) or not isinstance(backend.get("executables"), dict):
             raise MarketError("Platform-specific pack manifest must declare `backend.executables`")
+        if backend.get("kind") not in (None, "native"):
+            raise MarketError("Native pack manifest `backend.kind` must be `native` or omitted")
         executables = backend["executables"]
         for target in pack["platforms"]:
-            if target["platformKey"] not in executables:
+            platform_key = target["platformKey"]
+            if platform_key not in executables:
                 raise MarketError(
-                    f"manifest.backend.executables is missing `{target['platformKey']}`"
+                    f"manifest.backend.executables is missing `{platform_key}`"
                 )
+            executable = executables[platform_key]
+            if not is_safe_relative_path(executable):
+                raise MarketError(
+                    f"manifest.backend.executables.`{platform_key}` is not a safe relative path"
+                )
+            if archive is not None and executable not in file_names:
+                raise MarketError(
+                    f"manifest.backend.executables.`{platform_key}` (`{executable}`) is missing from the ZIP archive"
+                )
+    else:
+        raise MarketError(f"Unsupported runtime tier `{runtime}`")
 
 
 def load_all_packs(packs_dir: Path) -> list[dict[str, Any]]:
@@ -412,6 +586,11 @@ def collect_pack_releases(
                         and candidate.get("assetUrl") == asset_url
                         and candidate.get("fileSize") == size
                         and (not api_sha or candidate.get("sha256") == api_sha)
+                        # Only reuse an archive inspected under the exact same tier.
+                        # Entries generated before the tier model existed (no
+                        # `platform`/`runtime`) are re-inspected once.
+                        and candidate.get("platform") == pack["platform"]
+                        and candidate.get("runtime") == pack["runtime"]
                     ):
                         reused = candidate
                         break
@@ -421,12 +600,15 @@ def collect_pack_releases(
                 sha256 = reused["sha256"]
                 file_size = reused["fileSize"]
                 signing_key_id = reused.get("signingKeyId")
+                # Defense in depth for cached entries: the stored manifest must
+                # still satisfy the current tier's static rules.
+                validate_manifest_against_pack(pack, manifest)
             else:
                 inspected = client.inspect_zip(asset_url)
                 manifest = inspected["manifest"]
                 if manifest.get("id") != pack["packId"]:
                     continue
-                validate_manifest_against_pack(pack, manifest)
+                validate_manifest_against_pack(pack, manifest, archive=inspected)
                 sha256 = inspected["sha256"]
                 file_size = inspected["fileSize"]
                 signing_key_id = inspected["signingKeyId"]
@@ -457,6 +639,8 @@ def collect_pack_releases(
                     "downloads": asset.get("download_count"),
                     "releaseNotes": (rel.get("body") or "").strip() or None,
                     "signingKeyId": signing_key_id,
+                    "platform": pack["platform"],
+                    "runtime": pack["runtime"],
                     "platformScope": pack["platformScope"],
                     "platforms": pack["platforms"],
                     "manifest": manifest,

@@ -235,12 +235,24 @@ jobs:
 
             if (result.ok) {
               const lines = (result.verified || []).map(
-                (v) => `- \`${v.packId}\` (${v.repo}, latest \`${v.latestVersion}\`, ${v.releaseCount} release(s) checked)`
+                (v) => `- \`${v.packId}\` (${v.repo}, latest \`${v.latestVersion}\`, ${v.releaseCount} release(s) checked, \`${v.platform}\` / \`${v.runtime}\`)`
               )
+              const native = result.nativePacks || []
+              const nativeNote = native.length
+                ? [
+                    '',
+                    '### Tier 3 native pack(s) — manual confirmation required',
+                    '',
+                    ...native.map((id) => `- \`${id}\``),
+                    '',
+                    'These packs declare `runtime: "native"` and are **never auto-merged**. A maintainer must explicitly confirm that the pack truly needs OS-level, keyboard/mouse/screenshot, local sandbox or hardware access, then merge manually.',
+                  ].join('\n')
+                : ''
               await post('success', `All ${result.checked} pack(s) verified`,
                 [
                   ...lines,
                   warnNote,
+                  nativeNote,
                 ].filter(Boolean).join('\n'))
               return
             }

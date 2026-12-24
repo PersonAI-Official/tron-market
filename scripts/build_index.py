@@ -86,6 +86,8 @@ def main() -> int:
                     "author": pack["author"],
                     "stars": stars,
                     "readmeUrl": pack["readmeUrl"],
+                    "platform": pack["platform"],
+                    "runtime": pack["runtime"],
                     "platformScope": pack["platformScope"],
                     "platforms": pack["platforms"],
                     "releases": releases,
