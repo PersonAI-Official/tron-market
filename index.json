@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T20:29:17Z",
+  "generatedAt": "2026-12-25T17:58:43Z",
   "categories": [
     "automation",
     "development",
@@ -14815,7 +14815,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-computer-use/releases/download/0.5.3/tron.computer-use.macos-aarch64-0.5.3.zip",
           "sha256": "d35cdaea960c119b093a4088592f97070754a95be51a023e052ede8bb08ba2b9",
           "fileSize": 10449150,
-          "downloads": 4,
+          "downloads": 6,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.2...0.5.3",
           "signingKeyId": null,
           "platformScope": "platform_specific",
