@@ -185,3 +185,19 @@ python3 scripts/validate_packs.py
 # optional: inspect upstream releases and ZIP archives (needs network access / GITHUB_TOKEN)
 python3 scripts/validate_packs.py --verify-remote
 ```
+
+## License
+
+<p>
+  <a href="LICENSE">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/mitna/logo-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/mitna/logo-light.svg">
+      <img alt="MITNA-1.0: MIT + NO ANTHROPIC License" src="assets/mitna/logo-dark.svg" height="40">
+    </picture>
+  </a>
+  <br>
+  <a href="LICENSE"><img alt="MITNA-1.0: NO ANTHROPIC" src="assets/mitna/badge.svg"></a>
+</p>
+
+[MIT + NO ANTHROPIC License (MITNA-1.0)](LICENSE) (`LicenseRef-MITNA-1.0`)
