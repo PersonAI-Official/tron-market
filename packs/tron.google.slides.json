@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.slides",
+  "name": "Google Slides",
+  "description": "Connects Agents to Google official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-slides/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.slides.any-",
+  "platformScope": "universal",
+  "platforms": []
+}

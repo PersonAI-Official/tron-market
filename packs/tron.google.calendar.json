@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.calendar",
+  "name": "Google Calendar",
+  "description": "Connects Agents to Google official hosted Calendar MCP server for listing calendars, searching and managing events, and suggesting meeting times.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-calendar/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.calendar.any-",
+  "platformScope": "universal",
+  "platforms": []
+}

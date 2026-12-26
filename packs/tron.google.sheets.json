@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.sheets",
+  "name": "Google Sheets",
+  "description": "Connects Agents to Google official hosted Sheets MCP server for reading and updating spreadsheets, values, formulas, and dimensions.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-sheets/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.sheets.any-",
+  "platformScope": "universal",
+  "platforms": []
+}

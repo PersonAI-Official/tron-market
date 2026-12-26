@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.docs",
+  "name": "Google Docs",
+  "description": "Connects Agents to Google official hosted Docs MCP server for reading and updating Google Docs documents.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-docs/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.docs.any-",
+  "platformScope": "universal",
+  "platforms": []
+}

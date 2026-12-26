@@ -1,0 +1,15 @@
+{
+  "packId": "tron.account.google",
+  "name": "Google Workspace Account",
+  "description": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "tools",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-account-google/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.account.google.universal-",
+  "platformScope": "universal",
+  "platforms": []
+}
