@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.chat",
+  "name": "Google Chat",
+  "description": "Connects Agents to Google official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, and memberships.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-chat/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.chat.any-",
+  "platformScope": "universal",
+  "platforms": []
+}

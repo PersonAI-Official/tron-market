@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.gmail",
+  "name": "Google Gmail",
+  "description": "Connects Agents to Google official hosted Gmail MCP server for searching, reading, composing, and managing emails.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-gmail/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.gmail.any-",
+  "platformScope": "universal",
+  "platforms": []
+}

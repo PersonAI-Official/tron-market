@@ -1,0 +1,15 @@
+{
+  "packId": "tron.google.tasks",
+  "name": "Google Tasks",
+  "description": "Connects Agents to Google official hosted Tasks MCP server for managing task lists and tasks.",
+  "repo": "PersonAI-Official/eliteforge-capability-google",
+  "source": "official",
+  "category": "productivity",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-tasks/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.google.tasks.any-",
+  "platformScope": "universal",
+  "platforms": []
+}
