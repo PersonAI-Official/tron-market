@@ -4,7 +4,7 @@
   "description": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue.",
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
-  "category": "tools",
+  "category": "platform services",
   "author": "PersonAI-Official",
   "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-account-google/README.md",
   "platform": "any",
