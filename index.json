@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T17:58:43Z",
+  "generatedAt": "2026-12-26T09:03:21Z",
   "categories": [
     "automation",
     "development",
@@ -9,6 +9,244 @@
     "tools"
   ],
   "packs": [
+    {
+      "packId": "tron.account.google",
+      "name": "Google Workspace Account",
+      "description": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "tools",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-account-google/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.account.google.universal-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.account.google.universal-1.0.0.zip",
+          "sha256": "08ad6449737798984c17b9a734333bca7da51fb3d5b5eccb88924700e436a4ac",
+          "fileSize": 9909,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.account.google",
+            "name": "Google Workspace Account",
+            "category": "platform services",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "Google Workspace 账号声明包：声明 Google 官方 OAuth 端点与 Google Workspace 全家桶 scope 目录，由 Framework 内置 OAuth2 引擎（framework.oauth2.default）执行协议。",
+              "en": "Declarative Google Workspace account pack: declares Google's official OAuth endpoints and the Google Workspace scope catalogue; the Framework built-in OAuth2 engine (framework.oauth2.default) runs the protocol."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [],
+            "oauth2_providers": [
+              {
+                "id": "tron.account.google.oauth",
+                "accountKind": "google.workspace",
+                "displayName": "Google Workspace",
+                "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "revocationUrl": "https://oauth2.googleapis.com/revoke",
+                "userinfoUrl": "https://openidconnect.googleapis.com/v1/userinfo",
+                "clientSecretRequired": true,
+                "usePkce": true,
+                "defaultScopes": [
+                  "openid",
+                  "https://www.googleapis.com/auth/userinfo.email",
+                  "https://www.googleapis.com/auth/userinfo.profile"
+                ],
+                "extraAuthParams": {
+                  "access_type": "offline",
+                  "include_granted_scopes": "true",
+                  "prompt": "consent"
+                },
+                "scopes": [
+                  {
+                    "id": "openid",
+                    "name": "OpenID Connect 身份",
+                    "description": "以 OpenID Connect 确认用户身份并签发 id_token，用于稳定识别账号。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/userinfo.email",
+                    "name": "查看邮箱地址",
+                    "description": "查看用户 Google 账号的邮箱地址。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/userinfo.profile",
+                    "name": "查看基本资料",
+                    "description": "查看用户 Google 账号的基本资料（姓名、头像等）。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/gmail.readonly",
+                    "name": "Gmail 只读",
+                    "description": "读取用户的 Gmail 邮件及其元数据（Messages、Threads、Labels）。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/gmail.compose",
+                    "name": "Gmail 撰写",
+                    "description": "创建、读取和更新 Gmail 草稿，以及发送草稿。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/gmail.send",
+                    "name": "Gmail 发送",
+                    "description": "代表用户发送邮件。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/gmail.modify",
+                    "name": "Gmail 管理",
+                    "description": "读取、撰写、发送以及修改 Gmail 邮件和会话标签；不能永久删除邮件。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/gmail.labels",
+                    "name": "Gmail 标签",
+                    "description": "创建、读取、更新和删除 Gmail 标签。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/calendar.readonly",
+                    "name": "Calendar 只读",
+                    "description": "读取用户的日历与日程。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+                    "name": "Calendar 日历列表只读",
+                    "description": "查看用户 Google 日历列表的订阅元数据。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/calendar.events.readonly",
+                    "name": "Calendar 日程只读",
+                    "description": "查看用户所有日历上的日程。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/calendar.events.freebusy",
+                    "name": "Calendar 空闲时间",
+                    "description": "查看用户日历的忙碌/空闲时间信息。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/calendar.events",
+                    "name": "Calendar 事件",
+                    "description": "查看、创建和修改用户所有日历上的日程。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/drive.readonly",
+                    "name": "Drive 只读",
+                    "description": "查看并下载用户的所有 Google Drive 文件。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/drive.file",
+                    "name": "Drive 文件（按文件授权）",
+                    "description": "查看、编辑和删除仅由本应用创建或打开的 Drive 文件；不授予整个 Drive 的访问权。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/drive",
+                    "name": "Drive 完整访问",
+                    "description": "查看、编辑、创建和删除用户的所有 Google Drive 文件。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/documents",
+                    "name": "Google Docs",
+                    "description": "查看、创建和编辑 Google Docs 文档。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/documents.readonly",
+                    "name": "Google Docs 只读",
+                    "description": "查看 Google Docs 文档及其内容。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/spreadsheets",
+                    "name": "Google Sheets",
+                    "description": "查看、创建和编辑 Google Sheets 电子表格。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/spreadsheets.readonly",
+                    "name": "Google Sheets 只读",
+                    "description": "查看 Google Sheets 电子表格及其内容。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/presentations",
+                    "name": "Google Slides",
+                    "description": "查看、创建和编辑 Google Slides 演示文稿。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/presentations.readonly",
+                    "name": "Google Slides 只读",
+                    "description": "查看 Google Slides 演示文稿及其内容。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.spaces.readonly",
+                    "name": "Chat 空间只读",
+                    "description": "查看 Google Chat 空间及其元数据。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.memberships.readonly",
+                    "name": "Chat 成员只读",
+                    "description": "查看 Google Chat 空间成员。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.messages.readonly",
+                    "name": "Chat 消息只读",
+                    "description": "查看 Google Chat 消息和会话。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.messages.create",
+                    "name": "Chat 发送消息",
+                    "description": "代表用户向 Google Chat 发送新消息。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.users.readstate",
+                    "name": "Chat 已读状态",
+                    "description": "查看和更新用户的 Google Chat 已读状态。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.memberships",
+                    "name": "Chat 成员管理",
+                    "description": "查看、添加和移除 Google Chat 空间成员。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.messages.reactions.create",
+                    "name": "Chat 表情回应",
+                    "description": "在 Google Chat 消息上添加表情回应。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.spaces.create",
+                    "name": "Chat 创建空间",
+                    "description": "创建 Google Chat 空间。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/chat.users.spacesettings",
+                    "name": "Chat 空间设置",
+                    "description": "查看和更新用户的 Google Chat 空间设置。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/tasks.readonly",
+                    "name": "Tasks 只读",
+                    "description": "查看用户的 Google Tasks 任务列表和任务。"
+                  },
+                  {
+                    "id": "https://www.googleapis.com/auth/tasks",
+                    "name": "Tasks 完整访问",
+                    "description": "查看、创建、编辑和删除用户的 Google Tasks 任务。"
+                  }
+                ]
+              }
+            ],
+            "resources": [
+              "README.md",
+              "LICENSE",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
     {
       "packId": "tron.computer-use.linux-x86_64",
       "name": "Computer Use · Linux (x86_64)",
@@ -56186,6 +56424,724 @@
               ],
               "type": "object"
             }
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.calendar",
+      "name": "Google Calendar",
+      "description": "Connects Agents to Google official hosted Calendar MCP server for listing calendars, searching and managing events, and suggesting meeting times.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-calendar/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.calendar.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.calendar.any-1.0.0.zip",
+          "sha256": "42b2734770b15aa080fa4b2cf46a92d2136032ba8b84bfe68abcbf7d4d91406e",
+          "fileSize": 7865,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.calendar",
+            "name": "Google Calendar",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Calendar MCP 让 Agent 查询日历、检索日程、创建/修改/删除事件与建议会议时间（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Calendar MCP server for listing calendars, searching and managing events, responding to invitations, and suggesting meeting times."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/calendar.readonly",
+                  "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+                  "https://www.googleapis.com/auth/calendar.events.readonly",
+                  "https://www.googleapis.com/auth/calendar.events.freebusy",
+                  "https://www.googleapis.com/auth/calendar.events"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.calendar.mcp",
+                "transport": "http",
+                "url": "https://calendarmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://calendarmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/calendar.readonly",
+                    "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+                    "https://www.googleapis.com/auth/calendar.events.readonly",
+                    "https://www.googleapis.com/auth/calendar.events.freebusy",
+                    "https://www.googleapis.com/auth/calendar.events"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.chat",
+      "name": "Google Chat",
+      "description": "Connects Agents to Google official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, and memberships.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-chat/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.chat.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.chat.any-1.0.0.zip",
+          "sha256": "09f522a38a8408cccf97c91c2260ce7113c9a1779b4f79240fa37bb49a895237",
+          "fileSize": 8019,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.chat",
+            "name": "Google Chat",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Chat MCP 让 Agent 检索会话与消息、发送消息、添加表情回应、管理空间成员与已读状态（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, memberships, read states, and notification settings."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/chat.spaces.readonly",
+                  "https://www.googleapis.com/auth/chat.memberships.readonly",
+                  "https://www.googleapis.com/auth/chat.messages.readonly",
+                  "https://www.googleapis.com/auth/chat.messages.create",
+                  "https://www.googleapis.com/auth/chat.users.readstate",
+                  "https://www.googleapis.com/auth/chat.memberships",
+                  "https://www.googleapis.com/auth/chat.messages.reactions.create",
+                  "https://www.googleapis.com/auth/chat.spaces.create",
+                  "https://www.googleapis.com/auth/chat.users.spacesettings"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.chat.mcp",
+                "transport": "http",
+                "url": "https://chatmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://chatmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/chat.spaces.readonly",
+                    "https://www.googleapis.com/auth/chat.memberships.readonly",
+                    "https://www.googleapis.com/auth/chat.messages.readonly",
+                    "https://www.googleapis.com/auth/chat.messages.create",
+                    "https://www.googleapis.com/auth/chat.users.readstate",
+                    "https://www.googleapis.com/auth/chat.memberships",
+                    "https://www.googleapis.com/auth/chat.messages.reactions.create",
+                    "https://www.googleapis.com/auth/chat.spaces.create",
+                    "https://www.googleapis.com/auth/chat.users.spacesettings"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.docs",
+      "name": "Google Docs",
+      "description": "Connects Agents to Google official hosted Docs MCP server for reading and updating Google Docs documents.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-docs/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.docs.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.docs.any-1.0.0.zip",
+          "sha256": "36e3bd9c0a33ca96c2b48b1735802e3189dc4eed685087f97017ab693b91ab49",
+          "fileSize": 7265,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.docs",
+            "name": "Google Docs",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Docs MCP 让 Agent 读取与批量更新 Google Docs 文档内容（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Docs MCP server for reading and updating Google Docs documents."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/documents.readonly",
+                  "https://www.googleapis.com/auth/documents",
+                  "https://www.googleapis.com/auth/drive.readonly",
+                  "https://www.googleapis.com/auth/drive.file"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.docs.mcp",
+                "transport": "http",
+                "url": "https://docsmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://docsmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/documents.readonly",
+                    "https://www.googleapis.com/auth/documents",
+                    "https://www.googleapis.com/auth/drive.readonly",
+                    "https://www.googleapis.com/auth/drive.file"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.drive",
+      "name": "Google Drive",
+      "description": "Connects Agents to Google official hosted Drive MCP server for searching, reading, downloading, creating, copying, and managing Drive files and comments.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-drive/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.drive.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.drive.any-1.0.0.zip",
+          "sha256": "f091e0f6c278aa32256ea411caa6c01014b82a9029dd0709cd7ebe6459c16819",
+          "fileSize": 7838,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.drive",
+            "name": "Google Drive",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Drive MCP 让 Agent 浏览、检索、读取、创建、复制及管理 Google Drive 文件与共享云端硬盘（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Drive MCP server for searching, reading, downloading, creating, copying, and managing Drive files and comments."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/drive.readonly",
+                  "https://www.googleapis.com/auth/drive.file",
+                  "https://www.googleapis.com/auth/drive"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.drive.mcp",
+                "transport": "http",
+                "url": "https://drivemcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://drivemcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/drive.readonly",
+                    "https://www.googleapis.com/auth/drive.file",
+                    "https://www.googleapis.com/auth/drive"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.gmail",
+      "name": "Google Gmail",
+      "description": "Connects Agents to Google official hosted Gmail MCP server for searching, reading, composing, and managing emails.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-gmail/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.gmail.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.gmail.any-1.0.0.zip",
+          "sha256": "b2c88942814390fd9d45c332f4b0d8d3e01e29511c1a05b1ceaab5f4fa035773",
+          "fileSize": 10165,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.gmail",
+            "name": "Google Gmail",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Gmail MCP 让 Agent 检索、阅读、撰写与管理邮件（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Gmail MCP server for searching, reading, composing, and managing emails."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/gmail.readonly",
+                  "https://www.googleapis.com/auth/gmail.compose",
+                  "https://www.googleapis.com/auth/gmail.send",
+                  "https://www.googleapis.com/auth/gmail.modify"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.gmail.mcp",
+                "transport": "http",
+                "url": "https://gmailmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://gmailmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/gmail.readonly",
+                    "https://www.googleapis.com/auth/gmail.compose",
+                    "https://www.googleapis.com/auth/gmail.send",
+                    "https://www.googleapis.com/auth/gmail.modify"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.sheets",
+      "name": "Google Sheets",
+      "description": "Connects Agents to Google official hosted Sheets MCP server for reading and updating spreadsheets, values, formulas, and dimensions.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-sheets/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.sheets.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.sheets.any-1.0.0.zip",
+          "sha256": "3c4730f0fb59ef64bda508fe7d7475883acb37d12a0c39fab883e5940791e047",
+          "fileSize": 7647,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.sheets",
+            "name": "Google Sheets",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Sheets MCP 让 Agent 读取电子表格结构与单元格数据、更新数值与公式、插入行列与批量修改（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Sheets MCP server for reading and updating spreadsheets, values, formulas, and dimensions."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/spreadsheets.readonly",
+                  "https://www.googleapis.com/auth/spreadsheets",
+                  "https://www.googleapis.com/auth/drive.readonly",
+                  "https://www.googleapis.com/auth/drive.file"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.sheets.mcp",
+                "transport": "http",
+                "url": "https://sheetsmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://sheetsmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/spreadsheets.readonly",
+                    "https://www.googleapis.com/auth/spreadsheets",
+                    "https://www.googleapis.com/auth/drive.readonly",
+                    "https://www.googleapis.com/auth/drive.file"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.slides",
+      "name": "Google Slides",
+      "description": "Connects Agents to Google official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-slides/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.slides.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.slides.any-1.0.0.zip",
+          "sha256": "a2c132792df2ec32bc845ee37e632a097a80e434523a505ec3d2033def507ef1",
+          "fileSize": 7489,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.slides",
+            "name": "Google Slides",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Slides MCP 让 Agent 读取演示文稿、单页内容与缩略图，并批量更新幻灯片（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/presentations.readonly",
+                  "https://www.googleapis.com/auth/presentations",
+                  "https://www.googleapis.com/auth/drive.readonly",
+                  "https://www.googleapis.com/auth/drive.file"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.slides.mcp",
+                "transport": "http",
+                "url": "https://slidesmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://slidesmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/presentations.readonly",
+                    "https://www.googleapis.com/auth/presentations",
+                    "https://www.googleapis.com/auth/drive.readonly",
+                    "https://www.googleapis.com/auth/drive.file"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.google.tasks",
+      "name": "Google Tasks",
+      "description": "Connects Agents to Google official hosted Tasks MCP server for managing task lists and tasks.",
+      "repo": "PersonAI-Official/eliteforge-capability-google",
+      "source": "official",
+      "category": "productivity",
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-tasks/README.md",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "assetName": "tron.google.tasks.any-1.0.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.0.0/tron.google.tasks.any-1.0.0.zip",
+          "sha256": "eeb2925d176f29202fe37703cd726a2d314f01ba3de33d84b872554d52be7bcb",
+          "fileSize": 7442,
+          "downloads": 2,
+          "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-google/commits/1.0.0",
+          "signingKeyId": null,
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.google.tasks",
+            "name": "Google Tasks",
+            "category": "productivity",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "通过 Google 官方远程 Tasks MCP 让 Agent 查看任务列表与任务，创建、更新、完成、移动和删除任务（写操作受交互式确认保护）。",
+              "en": "Connects Agents to Google's official hosted Tasks MCP server for managing task lists and tasks."
+            },
+            "version": "1.0.0",
+            "framework": "^1.1.0",
+            "dependencies": [
+              {
+                "id": "tron.account.google",
+                "version": "^1.0.0"
+              }
+            ],
+            "external_accounts": [
+              {
+                "accountKind": "google.workspace",
+                "required": true,
+                "scopes": [
+                  "https://www.googleapis.com/auth/tasks.readonly",
+                  "https://www.googleapis.com/auth/tasks"
+                ]
+              }
+            ],
+            "mcp": [
+              {
+                "id": "tron.google.tasks.mcp",
+                "transport": "http",
+                "url": "https://tasksmcp.googleapis.com/mcp/v1",
+                "fallback_url": "https://tasksmcp.googleapis.com/mcp/v1self",
+                "elicitation": "fallback_on_headless",
+                "auth": {
+                  "kind": "external_account",
+                  "accountKind": "google.workspace",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/tasks.readonly",
+                    "https://www.googleapis.com/auth/tasks"
+                  ]
+                },
+                "skills": {
+                  "enabled": true
+                }
+              }
+            ],
+            "skills": [
+              "skills"
+            ],
+            "resources": [
+              "README.md",
+              "build-info.json"
+            ]
           }
         }
       ]
