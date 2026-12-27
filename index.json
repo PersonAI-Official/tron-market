@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T17:00:24Z",
+  "generatedAt": "2026-12-27T08:32:03Z",
   "categories": [
     "automation",
     "development",
@@ -20,6 +20,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-account-google/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -33,6 +35,8 @@
           "downloads": 1,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -258,6 +262,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
+      "platform": "linux-x86_64",
+      "runtime": "native",
       "platformScope": "platform_specific",
       "platforms": [
         {
@@ -277,6 +283,8 @@
           "downloads": 2,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.2...0.5.3",
           "signingKeyId": null,
+          "platform": "linux-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -4985,6 +4993,8 @@
           "downloads": 2,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.1...0.5.2",
           "signingKeyId": null,
+          "platform": "linux-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -9690,6 +9700,8 @@
           "downloads": 3,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/commits/0.5.1",
           "signingKeyId": null,
+          "platform": "linux-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -15038,6 +15050,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
+      "platform": "macos-aarch64",
+      "runtime": "native",
       "platformScope": "platform_specific",
       "platforms": [
         {
@@ -15057,6 +15071,8 @@
           "downloads": 8,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.2...0.5.3",
           "signingKeyId": null,
+          "platform": "macos-aarch64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -19505,6 +19521,8 @@
           "downloads": 3,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.1...0.5.2",
           "signingKeyId": null,
+          "platform": "macos-aarch64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -23950,6 +23968,8 @@
           "downloads": 4,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/commits/0.5.1",
           "signingKeyId": null,
+          "platform": "macos-aarch64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -28972,6 +28992,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
+      "platform": "windows-x86_64",
+      "runtime": "native",
       "platformScope": "platform_specific",
       "platforms": [
         {
@@ -28991,6 +29013,8 @@
           "downloads": 2,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.2...0.5.3",
           "signingKeyId": null,
+          "platform": "windows-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -33349,6 +33373,8 @@
           "downloads": 2,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.1...0.5.2",
           "signingKeyId": null,
+          "platform": "windows-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -37704,6 +37730,8 @@
           "downloads": 4,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/commits/0.5.1",
           "signingKeyId": null,
+          "platform": "windows-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -42704,6 +42732,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
+      "platform": "wsl-x86_64",
+      "runtime": "native",
       "platformScope": "platform_specific",
       "platforms": [
         {
@@ -42723,6 +42753,8 @@
           "downloads": 2,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.2...0.5.3",
           "signingKeyId": null,
+          "platform": "wsl-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -47082,6 +47114,8 @@
           "downloads": 2,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/compare/0.5.1...0.5.2",
           "signingKeyId": null,
+          "platform": "wsl-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -51438,6 +51472,8 @@
           "downloads": 3,
           "releaseNotes": "**Full Changelog**: https://github.com/PersonAI-Official/eliteforge-capability-computer-use/commits/0.5.1",
           "signingKeyId": null,
+          "platform": "wsl-x86_64",
+          "runtime": "native",
           "platformScope": "platform_specific",
           "platforms": [
             {
@@ -56439,6 +56475,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-calendar/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56452,6 +56490,8 @@
           "downloads": 0,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -56530,6 +56570,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-chat/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56543,6 +56585,8 @@
           "downloads": 0,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -56629,6 +56673,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-docs/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56642,6 +56688,8 @@
           "downloads": 0,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -56718,6 +56766,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-drive/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56731,6 +56781,8 @@
           "downloads": 1,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -56805,6 +56857,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-gmail/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56818,6 +56872,8 @@
           "downloads": 1,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -56894,6 +56950,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-sheets/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56907,6 +56965,8 @@
           "downloads": 0,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -56983,6 +57043,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-slides/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -56996,6 +57058,8 @@
           "downloads": 0,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
@@ -57072,6 +57136,8 @@
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-tasks/README.md",
+      "platform": "any",
+      "runtime": "declarative",
       "platformScope": "universal",
       "platforms": [],
       "releases": [
@@ -57085,6 +57151,8 @@
           "downloads": 0,
           "releaseNotes": "- ci(release): generate bulleted release notes from git commits\n- chore: update Google capability packs metadata, docs, build scripts, and CI workflow\n- feat: initialize Google Workspace capability pack monorepo with unified CI and version sync",
           "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
           "platformScope": "universal",
           "platforms": [],
           "manifest": {
