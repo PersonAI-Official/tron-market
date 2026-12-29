@@ -1,7 +1,7 @@
 {
   "packId": "tron.google.chat",
   "name": "Google Chat",
-  "description": "Connects Agents to Google official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, and memberships.",
+  "description": "Connects Agents to Google official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, and memberships. Only Google Workspace (enterprise) accounts are supported; personal Gmail accounts cannot use it.",
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
   "category": "productivity",
