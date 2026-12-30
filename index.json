@@ -1,11 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T05:02:53Z",
+  "generatedAt": "2026-12-30T18:47:15Z",
   "categories": [
     "automation",
+    "avatars",
+    "design",
     "development",
     "knowledge",
+    "office",
+    "operations",
     "productivity",
+    "research",
+    "testing",
+    "themes",
     "tools",
     "platform services"
   ],
@@ -17,6 +24,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "platform services",
+      "categories": [
+        "platform services"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-account-google/README.md",
@@ -32,7 +42,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.account.google.universal-1.1.0.zip",
           "sha256": "465f5e142dc0b89d01307ba37953ea71a7b4bf89140ee17ea3a7de8bc4694976",
           "fileSize": 27239,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -487,6 +497,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
+      "categories": [
+        "automation"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
@@ -15275,6 +15288,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
+      "categories": [
+        "automation"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
@@ -29217,6 +29233,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
+      "categories": [
+        "automation"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
@@ -42957,6 +42976,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
+      "categories": [
+        "automation"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-computer-use/main/README.md",
@@ -56700,6 +56722,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-calendar/README.md",
@@ -56715,7 +56740,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.calendar.any-1.1.0.zip",
           "sha256": "77d27de675da4b9527c457ff7ac1a79e5f7ca8874af500f93b30e627ffe9f3ff",
           "fileSize": 7852,
-          "downloads": 0,
+          "downloads": 1,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -56873,6 +56898,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-chat/README.md",
@@ -57062,6 +57090,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-docs/README.md",
@@ -57077,7 +57108,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.docs.any-1.1.0.zip",
           "sha256": "c8971bd8ce5d0008627c471f79a452ea504e9244050f2cda72122421c3ec1221",
           "fileSize": 8760,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57231,6 +57262,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-drive/README.md",
@@ -57246,7 +57280,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.drive.any-1.1.0.zip",
           "sha256": "40a04f4d7c9f9dfdbefcaaa84f32039ea1923b9c17843dd426cda68d57fb6647",
           "fileSize": 7822,
-          "downloads": 0,
+          "downloads": 1,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57396,6 +57430,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-gmail/README.md",
@@ -57411,7 +57448,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.gmail.any-1.1.0.zip",
           "sha256": "8e5d0ffbc7a9eae0a9822da3ed39f9478789cb1fdd52c03473488df048fc4198",
           "fileSize": 10150,
-          "downloads": 0,
+          "downloads": 1,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57565,6 +57602,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-sheets/README.md",
@@ -57734,6 +57774,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-slides/README.md",
@@ -57749,7 +57792,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.slides.any-1.1.0.zip",
           "sha256": "ad4d021573862f2d60ccfd4e3eaad34e82fd84aa973ba91afc8413749cd4fbf6",
           "fileSize": 7471,
-          "downloads": 0,
+          "downloads": 1,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57903,6 +57946,9 @@
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
+      "categories": [
+        "productivity"
+      ],
       "author": "PersonAI-Official",
       "stars": 0,
       "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-google/main/eliteforge-capability-google-tasks/README.md",
@@ -57918,7 +57964,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.tasks.any-1.1.0.zip",
           "sha256": "802d4676aa33ddbb6f3d5de051475c6cb0ec9b125dadb88d23cdb79973e05489",
           "fileSize": 7427,
-          "downloads": 0,
+          "downloads": 1,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -58052,6 +58098,73 @@
             "resources": [
               "README.md",
               "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.tech-ceo-avatars",
+      "name": "Tech CEO Pixel Avatars",
+      "description": "A curated pack of 12 retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT and AI companies (Sam Altman, Tibo, Dario Amodei, Liang Wenfeng, Jensen Huang, Elon Musk, Tim Cook, Satya Nadella, Sundar Pichai, Mark Zuckerberg, Lei Jun, and Jeff Bezos). Pure declarative resource pack with no native binary.",
+      "repo": "PersonAI-Official/eliteforge-capability-tech-ceo-avatars",
+      "source": "official",
+      "category": "avatars",
+      "categories": [
+        "avatars"
+      ],
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-tech-ceo-avatars/main/README.md",
+      "platform": "any",
+      "runtime": "declarative",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "tag": "0.1.0",
+          "assetName": "tron.tech-ceo-avatars.any-0.1.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-tech-ceo-avatars/releases/download/0.1.0/tron.tech-ceo-avatars.any-0.1.0.zip",
+          "sha256": "9591bcad7aaf13b295926dca935bbc17bc052abc8a3a583145cbea7d3e9a73d2",
+          "fileSize": 314418,
+          "downloads": 1,
+          "releaseNotes": "- chore: set pack category to avatars\n- feat: initial release of tron.tech-ceo-avatars capability pack (0.1.0)",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.tech-ceo-avatars",
+            "name": "Tech CEO Pixel Avatars",
+            "category": "avatars",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "精选 12 位全球头部 IT 与 AI 公司代表人物的复古 16-bit 像素风格 Agent 头像包（含 Sam Altman、Tibo、Dario Amodei、梁文锋、黄仁勋、马斯克、库克、纳德拉、皮查伊、扎克伯格、雷军、贝索斯）。纯声明资源包，无原生二进制。",
+              "en": "A curated pack of 12 retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT and AI companies (Sam Altman, Tibo, Dario Amodei, Liang Wenfeng, Jensen Huang, Elon Musk, Tim Cook, Satya Nadella, Sundar Pichai, Mark Zuckerberg, Lei Jun, and Jeff Bezos). Pure declarative resource pack with no native binary."
+            },
+            "version": "0.1.0",
+            "framework": "^1.2.0",
+            "resources": [
+              "README.md",
+              "README.zh-CN.md",
+              "build-info.json",
+              "tron/avatars.json",
+              "avatars/sam-altman.webp",
+              "avatars/tibo.webp",
+              "avatars/dario-amodei.webp",
+              "avatars/jensen-huang.webp",
+              "avatars/elon-musk.webp",
+              "avatars/tim-cook.webp",
+              "avatars/satya-nadella.webp",
+              "avatars/sundar-pichai.webp",
+              "avatars/mark-zuckerberg.webp",
+              "avatars/liang-wenfeng.webp",
+              "avatars/lei-jun.webp",
+              "avatars/jeff-bezos.webp"
             ]
           }
         }
