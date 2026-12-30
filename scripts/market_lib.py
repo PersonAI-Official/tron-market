@@ -285,9 +285,30 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
             f"{path}: third-party packs cannot use reserved prefix `tron.*` or `framework.*`"
         )
 
-    category = raw.get("category")
-    if category is not None and (not isinstance(category, str) or not category.strip()):
+    raw_category = raw.get("category")
+    if raw_category is not None and (not isinstance(raw_category, str) or not raw_category.strip()):
         raise MarketError(f"{path}: `category` must be null or a non-empty string")
+    category = raw_category.strip() if isinstance(raw_category, str) else None
+
+    raw_categories = raw.get("categories")
+    if raw_categories is not None:
+        if not isinstance(raw_categories, list):
+            raise MarketError(f"{path}: `categories` must be an array of non-empty strings")
+        categories: list[str] = []
+        for item in raw_categories:
+            if not isinstance(item, str) or not item.strip():
+                raise MarketError(f"{path}: each item in `categories` must be a non-empty string")
+            normalized_item = item.strip()
+            if normalized_item not in categories:
+                categories.append(normalized_item)
+        if category is not None and category not in categories:
+            raise MarketError(
+                f"{path}: `category` (`{category}`) must be included in `categories` ({categories})"
+            )
+        if category is None and categories:
+            category = categories[0]
+    else:
+        categories = [category] if category is not None else []
 
     author = raw.get("author", "")
     if not isinstance(author, str):
@@ -370,7 +391,8 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
         "description": description.strip(),
         "repo": repo,
         "source": source,
-        "category": category.strip() if isinstance(category, str) else None,
+        "category": category,
+        "categories": categories,
         "author": author.strip() or repo.split("/", 1)[0],
         "readmeUrl": readme_url.strip() if isinstance(readme_url, str) else None,
         "platform": platform,

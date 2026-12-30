@@ -155,6 +155,15 @@ Native example:
 ```
 
 Optional fields:
+- `categories` (string array): assign one or more categories to a pack (e.g.
+  `["research", "productivity"]`). Duplicates are removed while preserving order. When
+  `categories` is supplied and `category` is omitted, `category` is automatically derived as
+  `categories[0]` for compatibility with older clients. When both are supplied, `category`
+  must appear in `categories`.
+- `category` (string or `null`): single primary category (legacy shorthand; normalized to
+  `categories: [category]`). Default ordered categories in `categories.json`: `automation`,
+  `avatars`, `design`, `development`, `knowledge`, `office`, `operations`, `productivity`,
+  `research`, `testing`, `themes`, `tools`.
 - `platformScope` / `platforms`: compatibility projection; if present they must equal what
   `platform` derives (the CI report and `index.json` always include the derived values).
 - `assetNamePrefix` (string): if one repository publishes multiple platform packs in the same

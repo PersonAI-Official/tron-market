@@ -62,8 +62,9 @@ def main() -> int:
 
     for pack in packs:
         pack_id = pack["packId"]
-        if pack["category"] and pack["category"] not in categories:
-            categories.append(pack["category"])
+        for pack_category in pack["categories"]:
+            if pack_category not in categories:
+                categories.append(pack_category)
 
         try:
             repo_meta, releases = collect_pack_releases(
@@ -83,6 +84,7 @@ def main() -> int:
                     "repo": pack["repo"],
                     "source": pack["source"],
                     "category": pack["category"],
+                    "categories": pack["categories"],
                     "author": pack["author"],
                     "stars": stars,
                     "readmeUrl": pack["readmeUrl"],
