@@ -1,7 +1,7 @@
 {
-  "packId": "tron.tech-ceo-avatars",
-  "name": "Tech CEO Pixel Avatars",
-  "description": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT, AI, and open-source communities. Pure declarative resource pack with no native binary.",
+  "packId": "tron.ceo-avatars",
+  "name": "CEO Pixel Avatars",
+  "description": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic tech and business leaders. Pure declarative resource pack with no native binary.",
   "repo": "PersonAI-Official/eliteforge-capability-tech-ceo-avatars",
   "source": "official",
   "category": "avatars",
@@ -9,7 +9,7 @@
   "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-tech-ceo-avatars/main/README.md",
   "platform": "any",
   "runtime": "declarative",
-  "assetNamePrefix": "tron.tech-ceo-avatars.any-",
+  "assetNamePrefix": "tron.ceo-avatars.any-",
   "platformScope": "universal",
   "platforms": []
 }
