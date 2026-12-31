@@ -1,7 +1,7 @@
 {
   "packId": "tron.tech-ceo-avatars",
   "name": "Tech CEO Pixel Avatars",
-  "description": "A curated pack of 12 retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT and AI companies (Sam Altman, Tibo, Dario Amodei, Liang Wenfeng, Jensen Huang, Elon Musk, Tim Cook, Satya Nadella, Sundar Pichai, Mark Zuckerberg, Lei Jun, and Jeff Bezos). Pure declarative resource pack with no native binary.",
+  "description": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT, AI, and open-source communities. Pure declarative resource pack with no native binary.",
   "repo": "PersonAI-Official/eliteforge-capability-tech-ceo-avatars",
   "source": "official",
   "category": "avatars",
