@@ -1,0 +1,16 @@
+{
+  "packId": "tron.old-school",
+  "name": "Old School Theme",
+  "description": {
+    "zh-CN": "经典桌面灰阶与 1px 浮雕的 Old School 主题能力包：成对浅色/深色配色，适配最新 Tron UI 与共享 Agent UI 的控件、聊天、Composer、A2UI、会话状态与能力中心。",
+    "en": "The classic desktop-gray Old School theme as a Tron capability pack: paired light/dark palettes with 1px bevels, adapted for the current Tron UI and shared Agent UI controls, Chat, Composer, A2UI, session states, and the Capability Center."
+  },
+  "repo": "PersonAI-Official/eliteforge-capability-old-school",
+  "source": "official",
+  "category": "themes",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-old-school/main/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.old-school.any-"
+}
