@@ -1,0 +1,16 @@
+{
+  "packId": "tron.retro-theme",
+  "name": "Retro CRT Theme",
+  "description": {
+    "zh-CN": "适配最新 Tron UI 的复古 CRT 主题：鼠尾草纸色与荧光绿双配色，包含扫描线、磷光刷新、HUD 角标、会话状态边框和完整的 Chat / Composer / A2UI 主题变量。",
+    "en": "A retro CRT theme updated for the current Tron UI: sage-paper and phosphor-green light/dark palettes with scanlines, phosphor sweep, HUD brackets, session-status borders, and Chat / Composer / A2UI theme tokens."
+  },
+  "repo": "PersonAI-Official/eliteforge-capability-retro-theme",
+  "source": "official",
+  "category": "themes",
+  "author": "PersonAI-Official",
+  "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-retro-theme/main/README.md",
+  "platform": "any",
+  "runtime": "declarative",
+  "assetNamePrefix": "tron.retro-theme.any-"
+}
