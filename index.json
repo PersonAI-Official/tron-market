@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T03:58:40Z",
+  "generatedAt": "2026-12-31T05:54:31Z",
   "categories": [
     "automation",
     "avatars",
@@ -58106,7 +58106,7 @@
     {
       "packId": "tron.tech-ceo-avatars",
       "name": "Tech CEO Pixel Avatars",
-      "description": "A curated pack of 12 retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT and AI companies (Sam Altman, Tibo, Dario Amodei, Liang Wenfeng, Jensen Huang, Elon Musk, Tim Cook, Satya Nadella, Sundar Pichai, Mark Zuckerberg, Lei Jun, and Jeff Bezos). Pure declarative resource pack with no native binary.",
+      "description": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT, AI, and open-source communities. Pure declarative resource pack with no native binary.",
       "repo": "PersonAI-Official/eliteforge-capability-tech-ceo-avatars",
       "source": "official",
       "category": "avatars",
@@ -58121,6 +58121,60 @@
       "platformScope": "universal",
       "platforms": [],
       "releases": [
+        {
+          "version": "0.2.0",
+          "tag": "0.2.0",
+          "assetName": "tron.tech-ceo-avatars.any-0.2.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-tech-ceo-avatars/releases/download/0.2.0/tron.tech-ceo-avatars.any-0.2.0.zip",
+          "sha256": "e67629851de39bffd9e35beb159a4084e30938902f36b62303d28ed247eddb85",
+          "fileSize": 514893,
+          "downloads": 0,
+          "releaseNotes": "- docs: remove hardcoded avatar count from descriptions\n- chore(release): bump version to 0.2.0\n- feat(avatars): add 7 tech leaders and unify early avatars to chunky pixel style",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.tech-ceo-avatars",
+            "name": "Tech CEO Pixel Avatars",
+            "category": "avatars",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "精选全球头部 IT、AI 与开源代表人物的复古 16-bit 像素风格 Agent 头像包。纯声明资源包，无原生二进制。",
+              "en": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic leaders from top IT, AI, and open-source communities. Pure declarative resource pack with no native binary."
+            },
+            "version": "0.2.0",
+            "framework": "^1.2.0",
+            "resources": [
+              "README.md",
+              "README.zh-CN.md",
+              "build-info.json",
+              "tron/avatars.json",
+              "avatars/sam-altman.webp",
+              "avatars/tibo.webp",
+              "avatars/dario-amodei.webp",
+              "avatars/jensen-huang.webp",
+              "avatars/elon-musk.webp",
+              "avatars/steve-jobs.webp",
+              "avatars/tim-cook.webp",
+              "avatars/bill-gates.webp",
+              "avatars/satya-nadella.webp",
+              "avatars/sundar-pichai.webp",
+              "avatars/mark-zuckerberg.webp",
+              "avatars/lisa-su.webp",
+              "avatars/liang-wenfeng.webp",
+              "avatars/zhang-yiming.webp",
+              "avatars/pony-ma.webp",
+              "avatars/jack-ma.webp",
+              "avatars/lei-jun.webp",
+              "avatars/jeff-bezos.webp",
+              "avatars/linus-torvalds.webp"
+            ]
+          }
+        },
         {
           "version": "0.1.0",
           "tag": "0.1.0",
