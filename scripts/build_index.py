@@ -74,7 +74,7 @@ def main() -> int:
             )
             if not releases:
                 raise MarketError("no valid release archives found")
-            description = pack["description"] or str(repo_meta.get("description") or "").strip()
+            description = pack["description"]
             stars = repo_meta.get("stargazers_count")
             built_packs.append(
                 {

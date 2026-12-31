@@ -1,7 +1,10 @@
 {
   "packId": "tron.computer-use.windows-x86_64",
   "name": "Computer Use · Windows (x86_64)",
-  "description": "Desktop GUI automation capability pack powered by Cua.",
+  "description": {
+    "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（Windows x86_64）。",
+    "en": "Desktop GUI automation capability pack powered by Cua."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-computer-use",
   "source": "official",
   "category": "automation",

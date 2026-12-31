@@ -1,7 +1,10 @@
 {
   "packId": "tron.ceo-avatars",
   "name": "CEO Pixel Avatars",
-  "description": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic tech and business leaders. Pure declarative resource pack with no native binary.",
+  "description": {
+    "zh-CN": "精选全球知名科技与商业领袖的复古 16-bit 像素风格 Agent 头像包。纯声明资源包，无原生二进制。",
+    "en": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic tech and business leaders. Pure declarative resource pack with no native binary."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-ceo-avatars",
   "source": "official",
   "category": "avatars",

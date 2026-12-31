@@ -1,7 +1,10 @@
 {
   "packId": "tron.google.calendar",
   "name": "Google Calendar",
-  "description": "Connects Agents to Google official hosted Calendar MCP server for listing calendars, searching and managing events, and suggesting meeting times.",
+  "description": {
+    "zh-CN": "通过 Google 官方远程 Calendar MCP 让 Agent 查询日历、检索日程、创建/修改/删除事件与建议会议时间（写操作受交互式确认保护）。",
+    "en": "Connects Agents to Google official hosted Calendar MCP server for listing calendars, searching and managing events, and suggesting meeting times."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
   "category": "productivity",

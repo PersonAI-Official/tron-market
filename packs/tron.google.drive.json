@@ -1,7 +1,10 @@
 {
   "packId": "tron.google.drive",
   "name": "Google Drive",
-  "description": "Connects Agents to Google official hosted Drive MCP server for searching, reading, downloading, creating, copying, and managing Drive files and comments.",
+  "description": {
+    "zh-CN": "通过 Google 官方远程 Drive MCP 让 Agent 浏览、检索、读取、创建、复制及管理 Google Drive 文件与共享云端硬盘（写操作受交互式确认保护）。",
+    "en": "Connects Agents to Google official hosted Drive MCP server for searching, reading, downloading, creating, copying, and managing Drive files and comments."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
   "category": "productivity",

@@ -1,7 +1,10 @@
 {
   "packId": "tron.computer-use.wsl-x86_64",
   "name": "Computer Use · Windows WSL2 (x86_64)",
-  "description": "Desktop GUI automation capability pack powered by Cua for WSL2.",
+  "description": {
+    "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（Windows WSL2 x86_64）。",
+    "en": "Desktop GUI automation capability pack powered by Cua for WSL2."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-computer-use",
   "source": "official",
   "category": "automation",

@@ -1,7 +1,10 @@
 {
   "packId": "tron.google.slides",
   "name": "Google Slides",
-  "description": "Connects Agents to Google official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides.",
+  "description": {
+    "zh-CN": "通过 Google 官方远程 Slides MCP 让 Agent 读取演示文稿、单页内容与缩略图，并批量更新幻灯片（写操作受交互式确认保护）。",
+    "en": "Connects Agents to Google official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
   "category": "productivity",

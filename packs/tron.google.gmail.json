@@ -1,7 +1,10 @@
 {
   "packId": "tron.google.gmail",
   "name": "Google Gmail",
-  "description": "Connects Agents to Google official hosted Gmail MCP server for searching, reading, composing, and managing emails.",
+  "description": {
+    "zh-CN": "通过 Google 官方远程 Gmail MCP 让 Agent 检索、阅读、撰写与管理邮件（写操作受交互式确认保护）。",
+    "en": "Connects Agents to Google official hosted Gmail MCP server for searching, reading, composing, and managing emails."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
   "category": "productivity",

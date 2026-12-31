@@ -264,9 +264,21 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
     if not isinstance(name, str) or not name.strip():
         raise MarketError(f"{path}: `name` must be a non-empty string")
 
-    description = raw.get("description", "")
-    if not isinstance(description, str):
-        raise MarketError(f"{path}: `description` must be a string")
+    description = raw.get("description")
+    if not isinstance(description, dict):
+        raise MarketError(
+            f"{path}: `description` must be an object with non-empty `zh-CN` and `en` strings"
+        )
+    description_zh = description.get("zh-CN")
+    description_en = description.get("en")
+    if not isinstance(description_zh, str) or not description_zh.strip():
+        raise MarketError(f"{path}: `description.zh-CN` must be a non-empty string")
+    if not isinstance(description_en, str) or not description_en.strip():
+        raise MarketError(f"{path}: `description.en` must be a non-empty string")
+    description_i18n = {
+        "zh-CN": description_zh.strip(),
+        "en": description_en.strip(),
+    }
 
     repo = raw.get("repo")
     if not isinstance(repo, str) or not REPO_RE.match(repo):
@@ -388,7 +400,7 @@ def validate_pack_definition(path: Path) -> dict[str, Any]:
     return {
         "packId": pack_id,
         "name": name.strip(),
-        "description": description.strip(),
+        "description": description_i18n,
         "repo": repo,
         "source": source,
         "category": category,

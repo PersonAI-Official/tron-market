@@ -20,7 +20,10 @@
     {
       "packId": "tron.account.google",
       "name": "Google Workspace Account",
-      "description": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue.",
+      "description": {
+        "zh-CN": "Google Workspace 账号声明包：声明 Google 官方 OAuth 端点与 Google Workspace 全家桶 scope 目录。",
+        "en": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "platform services",
@@ -493,7 +496,10 @@
     {
       "packId": "tron.ceo-avatars",
       "name": "CEO Pixel Avatars",
-      "description": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic tech and business leaders. Pure declarative resource pack with no native binary.",
+      "description": {
+        "zh-CN": "精选全球知名科技与商业领袖的复古 16-bit 像素风格 Agent 头像包。纯声明资源包，无原生二进制。",
+        "en": "A curated pack of retro 16-bit pixel-art Agent avatars featuring iconic tech and business leaders. Pure declarative resource pack with no native binary."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-ceo-avatars",
       "source": "official",
       "category": "avatars",
@@ -570,7 +576,10 @@
     {
       "packId": "tron.computer-use.linux-x86_64",
       "name": "Computer Use · Linux (x86_64)",
-      "description": "Desktop GUI automation capability pack powered by Cua.",
+      "description": {
+        "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（Linux x86_64）。",
+        "en": "Desktop GUI automation capability pack powered by Cua."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
@@ -15361,7 +15370,10 @@
     {
       "packId": "tron.computer-use.macos-aarch64",
       "name": "Computer Use · macOS (Apple Silicon)",
-      "description": "Desktop GUI automation capability pack powered by Cua.",
+      "description": {
+        "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（macOS Apple Silicon）。",
+        "en": "Desktop GUI automation capability pack powered by Cua."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
@@ -29306,7 +29318,10 @@
     {
       "packId": "tron.computer-use.windows-x86_64",
       "name": "Computer Use · Windows (x86_64)",
-      "description": "Desktop GUI automation capability pack powered by Cua.",
+      "description": {
+        "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（Windows x86_64）。",
+        "en": "Desktop GUI automation capability pack powered by Cua."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
@@ -43049,7 +43064,10 @@
     {
       "packId": "tron.computer-use.wsl-x86_64",
       "name": "Computer Use · Windows WSL2 (x86_64)",
-      "description": "Desktop GUI automation capability pack powered by Cua for WSL2.",
+      "description": {
+        "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（Windows WSL2 x86_64）。",
+        "en": "Desktop GUI automation capability pack powered by Cua for WSL2."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-computer-use",
       "source": "official",
       "category": "automation",
@@ -56795,7 +56813,10 @@
     {
       "packId": "tron.google.calendar",
       "name": "Google Calendar",
-      "description": "Connects Agents to Google official hosted Calendar MCP server for listing calendars, searching and managing events, and suggesting meeting times.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Calendar MCP 让 Agent 查询日历、检索日程、创建/修改/删除事件与建议会议时间（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Calendar MCP server for listing calendars, searching and managing events, and suggesting meeting times."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -56971,7 +56992,10 @@
     {
       "packId": "tron.google.chat",
       "name": "Google Chat",
-      "description": "Connects Agents to Google official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, and memberships. Only Google Workspace (enterprise) accounts are supported; personal Gmail accounts cannot use it.",
+      "description": {
+        "zh-CN": "仅限 Google Workspace 企业账号使用（不支持个人 Gmail 账号）。通过 Google 官方远程 Chat MCP 让 Agent 检索会话与消息、发送消息、添加表情回应、管理空间成员与已读状态（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Chat MCP server for searching conversations, reading and sending messages, reactions, and memberships. Only Google Workspace (enterprise) accounts are supported; personal Gmail accounts cannot use it."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -57163,7 +57187,10 @@
     {
       "packId": "tron.google.docs",
       "name": "Google Docs",
-      "description": "Connects Agents to Google official hosted Docs MCP server for reading and updating Google Docs documents.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Docs MCP 让 Agent 读取与批量更新 Google Docs 文档内容（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Docs MCP server for reading and updating Google Docs documents."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -57335,7 +57362,10 @@
     {
       "packId": "tron.google.drive",
       "name": "Google Drive",
-      "description": "Connects Agents to Google official hosted Drive MCP server for searching, reading, downloading, creating, copying, and managing Drive files and comments.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Drive MCP 让 Agent 浏览、检索、读取、创建、复制及管理 Google Drive 文件与共享云端硬盘（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Drive MCP server for searching, reading, downloading, creating, copying, and managing Drive files and comments."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -57503,7 +57533,10 @@
     {
       "packId": "tron.google.gmail",
       "name": "Google Gmail",
-      "description": "Connects Agents to Google official hosted Gmail MCP server for searching, reading, composing, and managing emails.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Gmail MCP 让 Agent 检索、阅读、撰写与管理邮件（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Gmail MCP server for searching, reading, composing, and managing emails."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -57675,7 +57708,10 @@
     {
       "packId": "tron.google.sheets",
       "name": "Google Sheets",
-      "description": "Connects Agents to Google official hosted Sheets MCP server for reading and updating spreadsheets, values, formulas, and dimensions.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Sheets MCP 让 Agent 读取电子表格结构与单元格数据、更新数值与公式、插入行列与批量修改（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Sheets MCP server for reading and updating spreadsheets, values, formulas, and dimensions."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -57847,7 +57883,10 @@
     {
       "packId": "tron.google.slides",
       "name": "Google Slides",
-      "description": "Connects Agents to Google official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Slides MCP 让 Agent 读取演示文稿、单页内容与缩略图，并批量更新幻灯片（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Slides MCP server for reading presentations, slide pages, thumbnails, and updating slides."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",
@@ -58019,7 +58058,10 @@
     {
       "packId": "tron.google.tasks",
       "name": "Google Tasks",
-      "description": "Connects Agents to Google official hosted Tasks MCP server for managing task lists and tasks.",
+      "description": {
+        "zh-CN": "通过 Google 官方远程 Tasks MCP 让 Agent 查看任务列表与任务，创建、更新、完成、移动和删除任务（写操作受交互式确认保护）。",
+        "en": "Connects Agents to Google official hosted Tasks MCP server for managing task lists and tasks."
+      },
       "repo": "PersonAI-Official/eliteforge-capability-google",
       "source": "official",
       "category": "productivity",

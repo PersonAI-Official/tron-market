@@ -1,7 +1,10 @@
 {
   "packId": "tron.account.google",
   "name": "Google Workspace Account",
-  "description": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue.",
+  "description": {
+    "zh-CN": "Google Workspace 账号声明包：声明 Google 官方 OAuth 端点与 Google Workspace 全家桶 scope 目录。",
+    "en": "Declarative Google Workspace account pack declaring official OAuth endpoints and scope catalogue."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-google",
   "source": "official",
   "category": "platform services",

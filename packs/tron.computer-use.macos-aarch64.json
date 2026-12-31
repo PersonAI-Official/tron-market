@@ -1,7 +1,10 @@
 {
   "packId": "tron.computer-use.macos-aarch64",
   "name": "Computer Use · macOS (Apple Silicon)",
-  "description": "Desktop GUI automation capability pack powered by Cua.",
+  "description": {
+    "zh-CN": "基于 Cua 的桌面 GUI 自动化能力包（macOS Apple Silicon）。",
+    "en": "Desktop GUI automation capability pack powered by Cua."
+  },
   "repo": "PersonAI-Official/eliteforge-capability-computer-use",
   "source": "official",
   "category": "automation",
