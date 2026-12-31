@@ -3,7 +3,7 @@ name: PR Auto-Merge
 # Safely squash-merges a PR ONLY when ALL of the following hold on the exact head SHA:
 # 1. At least one maintainer (OWNER/MEMBER/COLLABORATOR) submitted an APPROVED review on that exact head SHA, with zero outstanding CHANGES_REQUESTED.
 # 2. Every changed file in the PR is strictly a newly ADDED top-level `packs/*.json` file (1..=10 files; zero modified/deleted/renamed files and zero edits outside `packs/`).
-# 3. No added pack declares Tier 3 `runtime: "native"`: native packs are NEVER auto-merged. A maintainer must confirm the OS-level/input/sandbox/hardware justification and merge manually.
+# 3. No added pack declares `runtime: "native"`: native packs are NEVER auto-merged. A maintainer must confirm the OS-level/input/sandbox/hardware justification and merge manually.
 # 4. Both `validate` (`PR check`) and `Submission gate` (`pr-gate.yml`) completed with `success` on that exact head SHA, and `Repository config guard` is not failing.
 
 on:
@@ -103,7 +103,7 @@ jobs:
               return
             }
 
-            // 2b. Tier 3 guard: `runtime: "native"` is never auto-merged. Native
+            // 2b. Native pack guard: `runtime: "native"` is never auto-merged. Native
             // packs exist only for OS-level, keyboard/mouse/screenshot, local
             // sandbox or hardware capabilities; a maintainer must explicitly
             // confirm that justification and merge the PR by hand.
@@ -128,7 +128,7 @@ jobs:
               if (definition && definition.runtime === 'native') nativePacks.push(f.filename)
             }
             if (nativePacks.length) {
-              core.info(`PR #${pullNumber} declares Tier 3 native pack(s): ${nativePacks.join(', ')}. Auto-merge is disabled; a maintainer must confirm the native justification and merge manually.`)
+              core.info(`PR #${pullNumber} declares native pack(s): ${nativePacks.join(', ')}. Auto-merge is disabled; a maintainer must confirm the native justification and merge manually.`)
               return
             }
 

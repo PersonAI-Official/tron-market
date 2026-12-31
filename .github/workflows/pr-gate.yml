@@ -241,7 +241,7 @@ jobs:
               const nativeNote = native.length
                 ? [
                     '',
-                    '### Tier 3 native pack(s) — manual confirmation required',
+                    '### Native pack(s) (`runtime: "native"`) — manual confirmation required',
                     '',
                     ...native.map((id) => `- \`${id}\``),
                     '',

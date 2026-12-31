@@ -7,17 +7,17 @@ Official GitHub registry index for **Tron** capability packs.
 
 ---
 
-## Capability Tiers
+## Pack Runtimes
 
-Every pack declares a first-class **`platform`** and **`runtime`**. The Tier 2 / Tier 3
+Every pack declares a first-class **`platform`** and **`runtime`**. The runtime
 boundary is enforced by this registry's validation gate, so `platform: "any"` can never
 ship a native binary.
 
-| Tier | `platform` | `runtime` | Derived `platformScope` | Derived `platforms` | Artifact |
+| Runtime | `platform` | `runtime` | Derived `platformScope` | Derived `platforms` | Artifact |
 | --- | --- | --- | --- | --- | --- |
-| **Tier 2a** declarative | `"any"` | `"declarative"` | `"universal"` | `[]` | `manifest.json` + `skills/` + optional static `pages/`, no `backend` |
-| **Tier 2b** WASM sandbox | `"any"` | `"wasm"` | `"universal"` | `[]` | `manifest.json` + `wasm/<pack>.wasm` (WASI Preview 2), `backend.kind: "wasm"` |
-| **Tier 3** native | `"<os>-<arch>"` (e.g. `"macos-aarch64"`) | `"native"` | `"platform_specific"` | one derived entry | `manifest.json` + platform executable(s) matched by `backend.executables` |
+| **Declarative** | `"any"` | `"declarative"` | `"universal"` | `[]` | `manifest.json` + `skills/` + optional static `pages/`, no `backend` |
+| **WASM sandbox** | `"any"` | `"wasm"` | `"universal"` | `[]` | `manifest.json` + `wasm/<pack>.wasm` (WASI Preview 2), `backend.kind: "wasm"` |
+| **Native** | `"<os>-<arch>"` (e.g. `"macos-aarch64"`) | `"native"` | `"platform_specific"` | one derived entry | `manifest.json` + platform executable(s) matched by `backend.executables` |
 
 - `platform` is `"any"` or `"<os>-<arch>"`; `os` is one of `macos`, `windows`, `linux`, `wsl`
   and `arch` is a lowercase architecture token such as `aarch64` or `x86_64`.
@@ -36,12 +36,12 @@ ship a native binary.
   - `linux-x86_64` → `{ "os": "linux", "arch": "x86_64", "platformKey": "x86_64-linux" }`
   - `wsl-x86_64` → `{ "os": "wsl", "arch": "x86_64", "platformKey": "x86_64-linux" }`
 - Both `packs/<packId>.json` and the generated `index.json` expose `platform`, `runtime`,
-  `platformScope` and `platforms`; release entries in `index.json` carry the same tier
+  `platformScope` and `platforms`; release entries in `index.json` carry the same runtime
   fields so a client can refuse a mismatched archive before downloading it.
 
-### ZIP tier gate
+### ZIP runtime gate
 
-`scripts/market_lib.py` inspects every release archive against its declared tier:
+`scripts/market_lib.py` inspects every release archive against its declared runtime:
 
 - **`platform: "any"` + `runtime: "declarative"`**: `manifest.backend` must be absent.
 - **`platform: "any"` + `runtime: "wasm"`**: `manifest.backend.kind` must be `"wasm"`, and
@@ -58,14 +58,14 @@ ship a native binary.
   Manifest-level `platform` / `runtime` remain optional for `manifest_version: 1`
   compatibility with older native manifests.
 
-### Tier 3 native gate
+### Native pack gate
 
 `runtime: "native"` is reserved for capabilities that genuinely need OS-level access:
 keyboard/mouse/screenshot control, local sandboxing, hardware/GPU access or similarly heavy
 native parsing. Native packs are **never auto-merged**. `pr-automerge.yml` refuses to
 auto-merge any PR whose added pack declares `runtime: "native"`; a maintainer must confirm
 the justification and merge the PR manually. The `Submission gate` check summary lists the
-Tier 3 packs in the PR and repeats this requirement.
+native packs in the PR and repeats this requirement.
 
 ---
 
@@ -95,18 +95,18 @@ Tier 3 packs in the PR and repeats this requirement.
 
 ## How to Contribute a Capability Pack
 
-### 1. Pick a tier and publish a GitHub Release in your own repository
+### 1. Pick a runtime and publish a GitHub Release in your own repository
 
 Your repository (e.g. `alice/tron-pack-weather`) must publish a GitHub Release containing a
 `.zip` archive whose root includes a valid `manifest.json` (`manifest_version: 1`):
 
-- **Tier 2a — declarative (`platform: "any"`, `runtime: "declarative"`)**: publish a single
+- **Declarative (`platform: "any"`, `runtime: "declarative"`)**: publish a single
   `.zip` with `manifest.json` and optional `skills/` / `pages/` / resources. No `backend`,
   no compiled code.
-- **Tier 2b — WASM (`platform: "any"`, `runtime: "wasm"`)**: publish a single `.zip` with
+- **WASM sandbox (`platform: "any"`, `runtime: "wasm"`)**: publish a single `.zip` with
   `manifest.json`, `backend.kind: "wasm"`, a `.wasm` module (WASI Preview 2), and optional
   `skills/`. One archive runs on every platform.
-- **Tier 3 — native (`platform: "<os>-<arch>"`, `runtime: "native"`)**: publish one `.zip`
+- **Native (`platform: "<os>-<arch>"`, `runtime: "native"`)**: publish one `.zip`
   per target platform with a matching `manifest.backend.executables[platformKey]`. Only
   OS-level / input / sandbox / hardware capabilities belong here; native PRs require manual
   maintainer confirmation and never auto-merge.
@@ -177,7 +177,7 @@ Optional fields:
 1. `pr-check.yml` runs unprivileged offline schema validation on the PR.
 2. `pr-gate.yml` runs from trusted `main` (extracting only `packs/*.json` as data), verifies
    the upstream repository, `readmeUrl`, GitHub Release `.zip` archive (`<= 128 MiB`),
-   embedded `manifest.json`, `SHA256SUMS`, tier declarations and the ZIP tier gate above.
+   embedded `manifest.json`, `SHA256SUMS`, runtime declarations and the ZIP runtime gate above.
 3. Once a maintainer approves the PR on the latest commit (and all changed files are strictly
    newly added `packs/*.json`), `pr-automerge.yml` automatically squash-merges it — except
    `runtime: "native"` packs, which always require manual confirmation and merge.
