@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:01:56Z",
+  "generatedAt": "2026-12-31T16:00:31Z",
   "categories": [
     "automation",
     "avatars",
@@ -45,7 +45,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.account.google.universal-1.1.0.zip",
           "sha256": "465f5e142dc0b89d01307ba37953ea71a7b4bf89140ee17ea3a7de8bc4694976",
           "fileSize": 27239,
-          "downloads": 2,
+          "downloads": 3,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -521,7 +521,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-ceo-avatars/releases/download/0.4.0/tron.ceo-avatars.any-0.4.0.zip",
           "sha256": "1a99a6b7453cd34fbef0649771c6210a40d6c6a3427acd656a674e8cb33eb467",
           "fileSize": 597603,
-          "downloads": 0,
+          "downloads": 3,
           "releaseNotes": "- chore(release): rename pack to tron.ceo-avatars (v0.4.0)",
           "signingKeyId": null,
           "platform": "any",
@@ -56838,7 +56838,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.calendar.any-1.1.0.zip",
           "sha256": "77d27de675da4b9527c457ff7ac1a79e5f7ca8874af500f93b30e627ffe9f3ff",
           "fileSize": 7852,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57212,7 +57212,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.docs.any-1.1.0.zip",
           "sha256": "c8971bd8ce5d0008627c471f79a452ea504e9244050f2cda72122421c3ec1221",
           "fileSize": 8760,
-          "downloads": 2,
+          "downloads": 3,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57387,7 +57387,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.drive.any-1.1.0.zip",
           "sha256": "40a04f4d7c9f9dfdbefcaaa84f32039ea1923b9c17843dd426cda68d57fb6647",
           "fileSize": 7822,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57558,7 +57558,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.gmail.any-1.1.0.zip",
           "sha256": "8e5d0ffbc7a9eae0a9822da3ed39f9478789cb1fdd52c03473488df048fc4198",
           "fileSize": 10150,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57733,7 +57733,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.sheets.any-1.1.0.zip",
           "sha256": "f4ab27942bdd743e24004b8a4a183a791c00e99ef5ab2a0ee69e193f65adcda9",
           "fileSize": 7631,
-          "downloads": 0,
+          "downloads": 1,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -57908,7 +57908,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.slides.any-1.1.0.zip",
           "sha256": "ad4d021573862f2d60ccfd4e3eaad34e82fd84aa973ba91afc8413749cd4fbf6",
           "fileSize": 7471,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -58083,7 +58083,7 @@
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-google/releases/download/1.1.0/tron.google.tasks.any-1.1.0.zip",
           "sha256": "802d4676aa33ddbb6f3d5de051475c6cb0ec9b125dadb88d23cdb79973e05489",
           "fileSize": 7427,
-          "downloads": 1,
+          "downloads": 2,
           "releaseNotes": "- docs(chat): clarify enterprise account requirement in description\n- docs: record Docs hyperlink and image pitfalls in skill\n- ci: make release job idempotent for re-tagged versions\n- feat: guide project-scoped console links in setup skill\n- feat: add Google Workspace account setup skill",
           "signingKeyId": null,
           "platform": "any",
@@ -58217,6 +58217,166 @@
             "resources": [
               "README.md",
               "build-info.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.old-school",
+      "name": "Old School Theme",
+      "description": {
+        "zh-CN": "经典桌面灰阶与 1px 浮雕的 Old School 主题能力包：成对浅色/深色配色，适配最新 Tron UI 与共享 Agent UI 的控件、聊天、Composer、A2UI、会话状态与能力中心。",
+        "en": "The classic desktop-gray Old School theme as a Tron capability pack: paired light/dark palettes with 1px bevels, adapted for the current Tron UI and shared Agent UI controls, Chat, Composer, A2UI, session states, and the Capability Center."
+      },
+      "repo": "PersonAI-Official/eliteforge-capability-old-school",
+      "source": "official",
+      "category": "themes",
+      "categories": [
+        "themes"
+      ],
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-old-school/main/README.md",
+      "platform": "any",
+      "runtime": "declarative",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "0.1.1",
+          "tag": "0.1.1",
+          "assetName": "tron.old-school.any-0.1.1.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-old-school/releases/download/0.1.1/tron.old-school.any-0.1.1.zip",
+          "sha256": "5e37ad6874e21de8519bc2c05f89ec7dacb5610f86e187b845d656fff5580090",
+          "fileSize": 175302,
+          "downloads": 0,
+          "releaseNotes": "- feat: declare unpacked theme via tron/themes.json (0.1.1)",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.old-school",
+            "name": "Old School Theme",
+            "category": "themes",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "经典桌面灰阶与 1px 浮雕的 Old School 主题能力包：成对浅色/深色配色，适配最新 Tron UI 与共享 Agent UI 的控件、聊天、Composer、A2UI、会话状态与能力中心。",
+              "en": "The classic desktop-gray Old School theme as a Tron capability pack: paired light/dark palettes with 1px bevels, adapted for the current Tron UI and shared Agent UI controls, Chat, Composer, A2UI, session states, and the Capability Center."
+            },
+            "version": "0.1.1",
+            "framework": "^1.2.0",
+            "resources": [
+              "README.md",
+              "README.zh-CN.md",
+              "docs/preview.png",
+              "build-info.json",
+              "tron/themes.json",
+              "themes/old-school-v3/skin.json",
+              "themes/old-school-v3/assets/old-school.css"
+            ]
+          }
+        },
+        {
+          "version": "0.1.0",
+          "tag": "0.1.0",
+          "assetName": "tron.old-school.any-0.1.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-old-school/releases/download/0.1.0/tron.old-school.any-0.1.0.zip",
+          "sha256": "9bc8f29005d394c3d21337e76182b5671afecf75b4df3dcabab30059f8c729fe",
+          "fileSize": 174806,
+          "downloads": 2,
+          "releaseNotes": "- feat: add Old School theme capability pack",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.old-school",
+            "name": "Old School Theme",
+            "category": "themes",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "经典桌面灰阶与 1px 浮雕的 Old School 主题能力包：成对浅色/深色配色，适配最新 Tron UI 与共享 Agent UI 的控件、聊天、Composer、A2UI、会话状态与能力中心。",
+              "en": "The classic desktop-gray Old School theme as a Tron capability pack: paired light/dark palettes with 1px bevels, adapted for the current Tron UI and shared Agent UI controls, Chat, Composer, A2UI, session states, and the Capability Center."
+            },
+            "version": "0.1.0",
+            "framework": "^1.2.0",
+            "resources": [
+              "README.md",
+              "README.zh-CN.md",
+              "docs/preview.png",
+              "build-info.json",
+              "themes/old-school-v3.zip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "packId": "tron.retro-theme",
+      "name": "Retro CRT Theme",
+      "description": {
+        "zh-CN": "适配最新 Tron UI 的复古 CRT 主题：鼠尾草纸色与荧光绿双配色，包含扫描线、磷光刷新、HUD 角标、会话状态边框和完整的 Chat / Composer / A2UI 主题变量。",
+        "en": "A retro CRT theme updated for the current Tron UI: sage-paper and phosphor-green light/dark palettes with scanlines, phosphor sweep, HUD brackets, session-status borders, and Chat / Composer / A2UI theme tokens."
+      },
+      "repo": "PersonAI-Official/eliteforge-capability-retro-theme",
+      "source": "official",
+      "category": "themes",
+      "categories": [
+        "themes"
+      ],
+      "author": "PersonAI-Official",
+      "stars": 0,
+      "readmeUrl": "https://raw.githubusercontent.com/PersonAI-Official/eliteforge-capability-retro-theme/main/README.md",
+      "platform": "any",
+      "runtime": "declarative",
+      "platformScope": "universal",
+      "platforms": [],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "tag": "0.1.0",
+          "assetName": "tron.retro-theme.any-0.1.0.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-retro-theme/releases/download/0.1.0/tron.retro-theme.any-0.1.0.zip",
+          "sha256": "0b5765dc20444ab146bc64c5a9e513d68d9432e5dd25d8a7ed92a12f1d397815",
+          "fileSize": 137406,
+          "downloads": 0,
+          "releaseNotes": "- feat: declare theme via tron/themes.json\n- feat: add Retro CRT theme capability pack",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.retro-theme",
+            "name": "Retro CRT Theme",
+            "description": {
+              "zh-CN": "适配最新 Tron UI 的复古 CRT 主题：鼠尾草纸色与荧光绿双配色，包含扫描线、磷光刷新、HUD 角标、会话状态边框和完整的 Chat / Composer / A2UI 主题变量。",
+              "en": "A retro CRT theme updated for the current Tron UI: sage-paper and phosphor-green light/dark palettes with scanlines, phosphor sweep, HUD brackets, session-status borders, and Chat / Composer / A2UI theme tokens."
+            },
+            "version": "0.1.0",
+            "framework": "^1.2.0",
+            "category": "themes",
+            "platform": "any",
+            "runtime": "declarative",
+            "resources": [
+              "LICENSE",
+              "README.md",
+              "README.zh-CN.md",
+              "build-info.json",
+              "tron/themes.json",
+              "skin.json",
+              "assets/retro.css",
+              "assets/preview-light.webp",
+              "assets/preview-dark.webp"
             ]
           }
         }
