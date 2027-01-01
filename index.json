@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T14:26:55Z",
+  "generatedAt": "2027-01-01T15:00:35Z",
   "categories": [
     "automation",
     "avatars",
@@ -58244,13 +58244,51 @@
       "platforms": [],
       "releases": [
         {
+          "version": "0.1.3",
+          "tag": "0.1.3",
+          "assetName": "tron.old-school.any-0.1.3.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-old-school/releases/download/0.1.3/tron.old-school.any-0.1.3.zip",
+          "sha256": "5587f8bc115fb8daeab7c47cd279507b41d33ae86f0418aca6a7e5e1b0d36101",
+          "fileSize": 175423,
+          "downloads": 0,
+          "releaseNotes": "- fix: restore capability card frame and bust theme CSS cache (0.1.3)",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.old-school",
+            "name": "Old School Theme",
+            "category": "themes",
+            "platform": "any",
+            "runtime": "declarative",
+            "description": {
+              "zh-CN": "经典桌面灰阶与 1px 浮雕的 Old School 主题能力包：成对浅色/深色配色，适配最新 Tron UI 与共享 Agent UI 的控件、聊天、Composer、A2UI、会话状态与能力中心。",
+              "en": "The classic desktop-gray Old School theme as a Tron capability pack: paired light/dark palettes with 1px bevels, adapted for the current Tron UI and shared Agent UI controls, Chat, Composer, A2UI, session states, and the Capability Center."
+            },
+            "version": "0.1.3",
+            "framework": "^1.2.0",
+            "resources": [
+              "README.md",
+              "README.zh-CN.md",
+              "docs/preview.png",
+              "build-info.json",
+              "tron/themes.json",
+              "themes/old-school-v3/skin.json",
+              "themes/old-school-v3/assets/old-school-0.1.3.css"
+            ]
+          }
+        },
+        {
           "version": "0.1.2",
           "tag": "0.1.2",
           "assetName": "tron.old-school.any-0.1.2.zip",
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-old-school/releases/download/0.1.2/tron.old-school.any-0.1.2.zip",
           "sha256": "99f7f5147e579c8a9d35888f835e11f1e731065dd5d10d5db9ee9b8d87ef583e",
           "fileSize": 175460,
-          "downloads": 0,
+          "downloads": 3,
           "releaseNotes": "- style: remove sidebar, assistant reply, and settings card borders (0.1.2)\n- docs: replace Tier 2a jargon with declarative",
           "signingKeyId": null,
           "platform": "any",
@@ -58379,13 +58417,53 @@
       "platforms": [],
       "releases": [
         {
+          "version": "0.1.2",
+          "tag": "0.1.2",
+          "assetName": "tron.retro-theme.any-0.1.2.zip",
+          "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-retro-theme/releases/download/0.1.2/tron.retro-theme.any-0.1.2.zip",
+          "sha256": "68c03ebe21de66c54cd09fc35246e6b95f588f04429b12f32e56b0d06b88f1ca",
+          "fileSize": 137700,
+          "downloads": 0,
+          "releaseNotes": "- fix: preserve capability cards and bust theme CSS cache (0.1.2)",
+          "signingKeyId": null,
+          "platform": "any",
+          "runtime": "declarative",
+          "platformScope": "universal",
+          "platforms": [],
+          "manifest": {
+            "manifest_version": 1,
+            "id": "tron.retro-theme",
+            "name": "Retro CRT Theme",
+            "description": {
+              "zh-CN": "适配最新 Tron UI 的复古 CRT 主题：鼠尾草纸色与荧光绿双配色，包含扫描线、磷光刷新、HUD 角标、会话状态边框和完整的 Chat / Composer / A2UI 主题变量。",
+              "en": "A retro CRT theme updated for the current Tron UI: sage-paper and phosphor-green light/dark palettes with scanlines, phosphor sweep, HUD brackets, session-status borders, and Chat / Composer / A2UI theme tokens."
+            },
+            "version": "0.1.2",
+            "framework": "^1.2.0",
+            "category": "themes",
+            "platform": "any",
+            "runtime": "declarative",
+            "resources": [
+              "LICENSE",
+              "README.md",
+              "README.zh-CN.md",
+              "build-info.json",
+              "tron/themes.json",
+              "skin.json",
+              "assets/retro-0.1.2.css",
+              "assets/preview-light.webp",
+              "assets/preview-dark.webp"
+            ]
+          }
+        },
+        {
           "version": "0.1.1",
           "tag": "0.1.1",
           "assetName": "tron.retro-theme.any-0.1.1.zip",
           "assetUrl": "https://github.com/PersonAI-Official/eliteforge-capability-retro-theme/releases/download/0.1.1/tron.retro-theme.any-0.1.1.zip",
           "sha256": "9482984277fdc431eeb872b77ec9648828fea24fa88ed23806947b66c0b75dda",
           "fileSize": 137627,
-          "downloads": 0,
+          "downloads": 3,
           "releaseNotes": "- style: remove sidebar, assistant reply, and settings card borders (0.1.1)\n- docs: replace Tier 2a jargon with declarative",
           "signingKeyId": null,
           "platform": "any",
